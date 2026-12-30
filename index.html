@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PT Clinical Assessment Lab</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: #f3f7fb;
+      color: #20334a;
+    }
+    header {
+      background: #153c60;
+      color: white;
+      padding: 24px 8%;
+    }
+    header h1 { margin: 0; font-size: 27px; }
+    header p { color: #d4e6f5; }
+    main { max-width: 1100px; margin: 40px auto; padding: 0 22px; }
+    .hero {
+      background: white;
+      padding: 32px;
+      border-radius: 18px;
+      margin-bottom: 28px;
+    }
+    .hero h2 { color: #176b9b; }
+    .modules {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 18px;
+    }
+    .card {
+      background: white;
+      border: 1px solid #dce7f0;
+      border-radius: 15px;
+      padding: 24px;
+      cursor: pointer;
+      transition: .2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #3999c8;
+    }
+    .card h3 { color: #176b9b; }
+    .card p { color: #60748a; line-height: 1.7; }
+    button {
+      background: #176b9b;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 18px;
+      cursor: pointer;
+    }
+    #detail {
+      background: white;
+      border-radius: 15px;
+      padding: 24px;
+      margin-top: 24px;
+      line-height: 1.8;
+      display: none;
+    }
+    footer {
+      text-align: center;
+      color: #708398;
+      padding: 30px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PT Clinical Assessment Lab</h1>
+    <p>物理治療臨床評估互動學習平台</p>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Welcome to Clinical Assessment Lab</h2>
+      <p>從基礎理論到臨床操作，建立完整的物理治療評估知識。</p>
+      <p>Learn · Practice · Assess</p>
+    </section>
+
+    <h2>臨床評估課程 Clinical Modules</h2>
+
+    <section class="modules">
+      <article class="card" onclick="showModule('ROM')">
+        <h3>📐 ROM</h3>
+        <p>Range of Motion<br>關節活動度評估與量角器操作。</p>
+        <button>開始學習</button>
+      </article>
+
+      <article class="card" onclick="showModule('MMT')">
+        <h3>💪 MMT</h3>
+        <p>Manual Muscle Testing<br>徒手肌力測試與分級。</p>
+        <button>開始學習</button>
+      </article>
+
+      <article class="card" onclick="showModule('Special Tests')">
+        <h3>🦴 Special Tests</h3>
+        <p>骨科特殊測試與臨床判讀。</p>
+        <button>開始學習</button>
+      </article>
+
+      <article class="card" onclick="showModule('Neurological')">
+        <h3>🧠 Neurological Assessment</h3>
+        <p>神經學評估、感覺及反射檢查。</p>
+        <button>開始學習</button>
+      </article>
+
+      <article class="card" onclick="showModule('Functional')">
+        <h3>🚶 Functional Assessment</h3>
+        <p>步態、平衡及功能性活動評估。</p>
+        <button>開始學習</button>
+      </article>
+    </section>
+
+    <section id="detail"></section>
+  </main>
+
+  <footer>
+    PT Clinical Assessment Lab © 2026
+    <br>Educational use only
+  </footer>
+
+  <script>
+    const descriptions = {
+      ROM: "關節活動度評估：學習病人擺位、量角器定位、測量流程及紀錄方式。",
+      MMT: "徒手肌力測試：學習測試姿勢、固定方式、阻力施加及0至5級分級。",
+      "Special Tests": "特殊測試：學習測試目的、操作方式、陽性反應及臨床意義。",
+      Neurological: "神經學評估：學習感覺、深部肌腱反射、肌節及皮節檢查。",
+      Functional: "功能性評估：學習步態、平衡、移位及日常生活功能評估。"
+    };
+
+    function showModule(name) {
+      const detail = document.getElementById("detail");
+      detail.style.display = "block";
+      detail.innerHTML = `
+        <h2>${name}</h2>
+        <p>${descriptions[name]}</p>
+        <p>課程內容正在建置中，敬請期待！</p>
+        <button onclick="document.getElementById('detail').style.display='none'">
+          關閉
+        </button>
+      `;
+      detail.scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
