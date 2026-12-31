@@ -48,10 +48,89 @@ body {
   border-radius: 10px;
   z-index: 2;
 }
+/* 角色選擇畫面 */
+#characterSelect {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #102d49, #376b91, #a5c9dc);
+  color: white;
+  text-align: center;
+}
+
+#characterSelect h1 {
+  font-size: clamp(26px, 5vw, 44px);
+  margin-bottom: 8px;
+}
+
+#characterSelect p {
+  font-size: 17px;
+}
+
+.character-options {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin: 28px;
+}
+
+.character-card {
+  width: 190px;
+  padding: 24px;
+  border: 2px solid rgba(255,255,255,.5);
+  border-radius: 18px;
+  background: rgba(255,255,255,.14);
+  color: white;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.character-card.selected {
+  border: 3px solid #ffe59a;
+  background: rgba(255,229,154,.22);
+}
+
+#enterHospital {
+  padding: 14px 34px;
+  border: none;
+  border-radius: 30px;
+  background: #f3d58a;
+  color: #263d50;
+  font-size: 18px;
+  cursor: pointer;
+}
 </style>
 </head>
 <body>
+<!-- 角色選擇畫面 -->
+<div id="characterSelect">
+  <h1>PT Clinical Assessment Lab</h1>
+  <p>中部綜合醫學中心｜實習生角色選擇</p>
+  <p>請選擇你的物理治療實習生</p>
 
+  <div class="character-options">
+    <button class="character-card" data-character="female">
+      <div style="font-size:65px;">👩🏻‍⚕️</div>
+      <strong>女性實習生</strong>
+      <p>Female Intern</p>
+    </button>
+
+    <button class="character-card" data-character="male">
+      <div style="font-size:65px;">👨🏻‍⚕️</div>
+      <strong>男性實習生</strong>
+      <p>Male Intern</p>
+    </button>
+  </div>
+
+  <button id="enterHospital" disabled>
+    請先選擇角色
+  </button>
+</div>
 <div id="mission" class="panel">
   <strong>📋 臨床個案任務｜Case 01</strong>
   <div>患者：45 歲男性</div>
@@ -79,7 +158,52 @@ body {
 <script type="module">
 import * as THREE from
 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+// 玩家角色選擇
+let selectedCharacter = null;
 
+const characterCards = document.querySelectorAll('.character-card');
+const enterHospitalButton = document.querySelector('#enterHospital');
+
+characterCards.forEach(card => {
+  card.addEventListener('click', () => {
+    characterCards.forEach(item => {
+      item.classList.remove('selected');
+    });
+
+    card.classList.add('selected');
+
+    selectedCharacter = card.dataset.character;
+
+    enterHospitalButton.disabled = false;
+    enterHospitalButton.textContent = '進入醫院';
+  });
+});
+  // 進入醫院
+enterHospitalButton.addEventListener('click', () => {
+  if (!selectedCharacter) return;
+
+  // 關閉角色選擇畫面
+  document.querySelector('#characterSelect').style.display = 'none';
+
+  // 更新任務資訊
+  document.querySelector('#status').textContent =
+    '目前狀態：實習生已進入中部綜合醫學中心';
+
+  // 更新老師對話
+  const characterName =
+    selectedCharacter === 'female'
+      ? '女性實習生'
+      : '男性實習生';
+
+  document.querySelector('#dialogue').innerHTML =
+    '<strong>👩‍⚕️ 臨床老師</strong>' +
+    '<p>歡迎加入中部綜合醫學中心！' +
+    '今天請以' + characterName +
+    '的身分完成第一項臨床任務。</p>';
+
+  document.querySelector('#hint').textContent =
+    '中部綜合醫學中心｜臨床訓練';
+});
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xc8dceb);
 scene.fog = new THREE.Fog(0xc8dceb, 12, 28);
