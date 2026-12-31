@@ -7,181 +7,262 @@
 <title>Shoulder ROM | PT Clinical Assessment Lab</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
-  margin: 0;
-  font-family: Arial, "Noto Sans TC", sans-serif;
-  background: #f2f6fa;
-  color: #263b4d;
-  line-height: 1.7;
+    margin: 0;
+    font-family: Arial, "Noto Sans TC", sans-serif;
+    background: #eef3f9;
+    color: #26364a;
 }
 
 header {
-  background: #102a43;
-  color: white;
-  padding: 28px max(6%, calc((100% - 1100px)/2));
+    background: #142b49;
+    color: white;
+    padding: 25px 20px;
+    text-align: center;
 }
 
-header a { color: #b9d4e8; text-decoration: none; }
-header h1 { margin: 18px 0 4px; font-size: 30px; }
-header p { margin: 0; color: #c6d8e5; }
+header h1 {
+    margin: 0 0 8px;
+}
 
-main {
-  max-width: 1100px;
-  margin: 28px auto;
-  padding: 0 20px;
+header p {
+    margin: 0;
+    color: #cbd8e8;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 0 18px;
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: #2864a5;
+    text-decoration: none;
+    font-weight: bold;
 }
 
 .card {
-  background: white;
-  border-radius: 14px;
-  padding: 23px;
-  margin-bottom: 20px;
-  box-shadow: 0 3px 14px #19324a0d;
+    background: white;
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(20,43,73,0.07);
 }
 
-h2 { color: #174a70; margin-top: 0; }
-h3 { color: #176b9b; margin-bottom: 6px; }
-
-.small { color: #6b7f90; font-size: 13px; }
-
-.menu {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 10px;
+h2 {
+    color: #193b60;
+    margin-top: 0;
 }
 
-.menu button {
-  padding: 14px 10px;
-  border: 1px solid #d5e1e9;
-  border-radius: 9px;
-  background: #f8fbfd;
-  color: #24445e;
-  font-weight: bold;
-  cursor: pointer;
+.movement-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
 }
 
-.menu button.active, .menu button:hover {
-  color: white;
-  background: #176b9b;
-  border-color: #176b9b;
+.movement-list button {
+    border: 1px solid #d5e0ed;
+    background: #f4f7fb;
+    color: #294968;
+    padding: 13px 8px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
 }
 
-.angle {
-  display: inline-block;
-  background: #e8f4fb;
-  color: #145b83;
-  padding: 7px 13px;
-  border-radius: 8px;
-  font-weight: bold;
-  margin: 8px 0 14px;
+.movement-list button:hover,
+.movement-list button.active {
+    background: #245b91;
+    color: white;
+    border-color: #245b91;
 }
 
-.detail-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 13px;
+.detail-title {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
 }
 
-.detail {
-  background: #f7fafc;
-  border: 1px solid #e4edf3;
-  padding: 14px;
-  border-radius: 9px;
+.angle-badge {
+    background: #e5f0ff;
+    color: #245b91;
+    padding: 9px 14px;
+    border-radius: 20px;
+    font-weight: bold;
 }
 
-.detail strong {
-  color: #174a70;
-  display: block;
-  margin-bottom: 5px;
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.info-box {
+    background: #f5f8fc;
+    border-left: 4px solid #4b86bb;
+    padding: 14px;
+    border-radius: 8px;
+    line-height: 1.7;
+}
+
+.info-box h3 {
+    margin: 0 0 7px;
+    font-size: 16px;
+    color: #245b91;
+}
+
+.info-box p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.simulator {
+    margin-top: 25px;
+    padding: 18px;
+    background: #f4f7fb;
+    border-radius: 12px;
+}
+
+.simulator h3 {
+    color: #193b60;
+    margin-top: 0;
+}
+
+.simulator-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(230px, 0.8fr);
+    gap: 20px;
+    align-items: center;
+}
+
+.visual {
+    background: white;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+}
+
+.visual svg {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+}
+
+.angle-number {
+    font-size: 38px;
+    color: #245b91;
+    font-weight: bold;
+    text-align: center;
+    margin: 10px 0;
+}
+
+.angle-number small {
+    font-size: 16px;
+}
+
+.slider-area {
+    padding: 15px;
+    background: white;
+    border-radius: 12px;
+}
+
+.slider-area label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #e58a32;
+    cursor: pointer;
+}
+
+.scale {
+    display: flex;
+    justify-content: space-between;
+    color: #718096;
+    font-size: 12px;
+}
+
+.reset-button {
+    margin-top: 18px;
+    width: 100%;
+    border: none;
+    background: #245b91;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.reset-button:hover {
+    background: #173f68;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: inline-block;
 }
 
 .note {
-  background: #edf6fb;
-  border-left: 4px solid #2582b5;
-  padding: 14px;
-  border-radius: 6px;
-  margin-top: 16px;
+    margin-top: 15px;
+    padding: 12px;
+    background: #fff7e8;
+    border-left: 4px solid #e5a23b;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.7;
 }
 
-.warning {
-  background: #fff8e9;
-  border-left: 4px solid #d49a32;
-  padding: 14px;
-  border-radius: 6px;
-  margin-top: 16px;
-}
-
-/* Interactive ROM simulator */
-.simulator {
-  background: #f3f8fc;
-  border: 1px solid #dce9f2;
-  border-radius: 12px;
-  padding: 20px;
-  margin-top: 22px;
-}
-
-.simulator h3 { margin-top: 0; }
-
-.simulator-visual {
-  background: white;
-  border-radius: 12px;
-  padding: 10px;
-  margin: 15px 0;
-}
-
-.simulator svg {
-  width: 100%;
-  max-width: 480px;
-  display: block;
-  margin: auto;
-}
-
-.simulator input[type="range"] {
-  width: 100%;
-  accent-color: #176b9b;
-  cursor: pointer;
-}
-
-.current-angle {
-  font-size: 32px;
-  font-weight: bold;
-  color: #176b9b;
-  text-align: center;
-}
-
-.simulator button {
-  background: #176b9b;
-  color: white;
-  border: 0;
-  padding: 10px 20px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.simulator button:hover { background: #104f75; }
-
-.simulator-labels {
-  display: flex;
-  justify-content: space-between;
-  color: #6b7f90;
-  font-size: 13px;
+.hidden {
+    display: none;
 }
 
 footer {
-  text-align: center;
-  color: #758696;
-  padding: 25px;
-  font-size: 13px;
+    text-align: center;
+    padding: 25px;
+    color: #77869a;
+    font-size: 13px;
 }
 
-@media(max-width:650px) {
-  header { padding: 22px 20px; }
-  header h1 { font-size: 24px; }
-  .detail-grid { grid-template-columns: 1fr; }
-  .card { padding: 17px; }
+@media (max-width: 650px) {
+    .simulator-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 16px;
+    }
 }
 </style>
 </head>
@@ -189,343 +270,387 @@ footer {
 <body>
 
 <header>
-  <a href="rom.html">← 返回 ROM 關節活動度首頁</a>
-  <h1>Shoulder ROM</h1>
-  <p>肩關節活動度評估｜Goniometric Measurement</p>
+    <h1>Shoulder ROM</h1>
+    <p>PT Clinical Assessment Lab｜肩關節活動度評估</p>
 </header>
 
-<main>
+<div class="container">
+
+<a class="back" href="index.html">← 回到首頁</a>
 
 <section class="card">
-  <h2>Shoulder Assessment｜肩關節評估</h2>
-  <p>
-    肩關節活動度評估可觀察上肢在不同方向的活動範圍。
-    測量時應注意個案姿勢、肩胛骨及軀幹代償，
-    並盡可能使用一致的測量姿勢。
-  </p>
-  <p class="small">
-    請選擇下方動作，查看測量步驟與量角器放置方式。
-  </p>
+    <h2>肩關節 ROM 動作選擇</h2>
+    <p>選擇下方動作，查看量測方式及臨床注意事項。</p>
+
+    <div class="movement-list" id="movementList">
+        <button class="active" onclick="showMovement(0)">Flexion</button>
+        <button onclick="showMovement(1)">Extension</button>
+        <button onclick="showMovement(2)">Abduction</button>
+        <button onclick="showMovement(3)">Internal Rotation</button>
+        <button onclick="showMovement(4)">External Rotation</button>
+        <button onclick="showMovement(5)">Horizontal Adduction</button>
+    </div>
 </section>
 
 <section class="card">
-  <h2>Movement Selection｜選擇動作</h2>
-  <div class="menu" id="movementMenu"></div>
+    <div class="detail-title">
+        <h2 id="movementTitle">Shoulder Flexion</h2>
+        <span class="angle-badge" id="referenceAngle">參考角度：0–180°</span>
+    </div>
+
+    <p id="movementDescription"></p>
+
+    <div class="info-grid">
+        <div class="info-box">
+            <h3>Patient Position｜受測者姿勢</h3>
+            <p id="position"></p>
+        </div>
+
+        <div class="info-box">
+            <h3>Stabilization｜固定方式</h3>
+            <p id="stabilization"></p>
+        </div>
+
+        <div class="info-box">
+            <h3>Axis｜軸心</h3>
+            <p id="axis"></p>
+        </div>
+
+        <div class="info-box">
+            <h3>Stationary Arm｜固定臂</h3>
+            <p id="stationary"></p>
+        </div>
+
+        <div class="info-box">
+            <h3>Moving Arm｜移動臂</h3>
+            <p id="moving"></p>
+        </div>
+
+        <div class="info-box">
+            <h3>Measurement｜量測方式</h3>
+            <p id="measurement"></p>
+        </div>
+
+        <div class="info-box">
+            <h3>Clinical Tips｜臨床注意事項</h3>
+            <p id="tips"></p>
+        </div>
+
+        <div class="info-box">
+            <h3>Common Errors｜常見錯誤</h3>
+            <p id="errors"></p>
+        </div>
+    </div>
+
+    <div class="simulator" id="flexionSimulator">
+        <h3>Interactive Goniometer｜互動式量角器</h3>
+        <p>拖曳下方滑桿，觀察肩屈曲角度與量角器兩臂的變化。</p>
+
+        <div class="simulator-layout">
+
+            <div class="visual">
+
+                <svg viewBox="0 0 340 300" role="img"
+                     aria-label="肩屈曲角度與量角器示意圖">
+
+                    <!-- 背景參考線 -->
+                    <line x1="160" y1="35" x2="160" y2="250"
+                          stroke="#e4eaf1" stroke-width="1"
+                          stroke-dasharray="5 5"/>
+
+                    <!-- 軀幹示意 -->
+                    <path d="M135 55
+                             C112 65 105 105 108 150
+                             L112 240
+                             L150 240
+                             L160 100"
+                          fill="#dce6f0"
+                          stroke="#8196aa"
+                          stroke-width="2"/>
+
+                    <!-- 肩部 -->
+                    <circle cx="160" cy="100" r="13"
+                            fill="#dce6f0"
+                            stroke="#8196aa" stroke-width="2"/>
+
+                    <!-- 固定臂 -->
+                    <line x1="160" y1="100"
+                          x2="160" y2="235"
+                          stroke="#8794a3"
+                          stroke-width="7"
+                          stroke-linecap="round"/>
+
+                    <!-- 移動臂 -->
+                    <g id="movingArm">
+                        <line x1="160" y1="100"
+                              x2="160" y2="220"
+                              stroke="#e58a32"
+                              stroke-width="8"
+                              stroke-linecap="round"/>
+                    </g>
+
+                    <!-- 角度弧線 -->
+                    <path id="angleArc"
+                          d="M160 145 A45 45 0 0 0 160 145"
+                          fill="none"
+                          stroke="#245b91"
+                          stroke-width="3"/>
+
+                    <!-- 軸心 -->
+                    <circle cx="160" cy="100" r="9"
+                            fill="#2476c5"
+                            stroke="white"
+                            stroke-width="3"/>
+
+                    <!-- 標籤 -->
+                    <text x="174" y="91"
+                          fill="#2476c5"
+                          font-size="12"
+                          font-weight="bold">Axis</text>
+
+                    <text x="174" y="245"
+                          fill="#687687"
+                          font-size="12">Stationary Arm</text>
+
+                    <text id="movingLabel"
+                          x="175" y="125"
+                          fill="#d97720"
+                          font-size="12"
+                          font-weight="bold">Moving Arm</text>
+
+                    <text x="15" y="25"
+                          fill="#73849a"
+                          font-size="11">示意圖｜肩屈曲</text>
+
+                </svg>
+
+                <div class="legend">
+                    <span><i class="dot" style="background:#2476c5"></i>Axis</span>
+                    <span><i class="dot" style="background:#8794a3"></i>Stationary Arm</span>
+                    <span><i class="dot" style="background:#e58a32"></i>Moving Arm</span>
+                </div>
+
+            </div>
+
+            <div class="slider-area">
+
+                <label for="flexionSlider">
+                    Shoulder Flexion Angle
+                </label>
+
+                <div class="angle-number">
+                    <span id="flexionAngle">0</span><small>°</small>
+                </div>
+
+                <input
+                    type="range"
+                    id="flexionSlider"
+                    min="0"
+                    max="180"
+                    step="1"
+                    value="0"
+                >
+
+                <div class="scale">
+                    <span>0°</span>
+                    <span>90°</span>
+                    <span>180°</span>
+                </div>
+
+                <button class="reset-button" id="resetFlexion">
+                    ↺ Reset｜重新歸零
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="note">
+            <strong>學習提醒：</strong>
+            此圖為簡化的肩屈曲與量角器示意圖，用來理解 Axis、
+            Stationary Arm 和 Moving Arm 的相對關係。
+            實際臨床量測仍須依正確體位、解剖標誌及課程指定標準操作。
+        </div>
+
+    </div>
+
 </section>
 
-<section class="card">
-  <h2 id="movementTitle">Flexion｜屈曲</h2>
-  <p id="movementDescription"></p>
-  <div class="angle" id="movementAngle"></div>
-
-  <div class="detail-grid">
-    <div class="detail">
-      <strong>1. Patient Position｜個案姿勢</strong>
-      <span id="position"></span>
-    </div>
-    <div class="detail">
-      <strong>2. Stabilization｜固定方式</strong>
-      <span id="stabilization"></span>
-    </div>
-    <div class="detail">
-      <strong>3. Axis｜量角器軸心</strong>
-      <span id="axis"></span>
-    </div>
-    <div class="detail">
-      <strong>4. Stationary Arm｜固定臂</strong>
-      <span id="stationary"></span>
-    </div>
-    <div class="detail">
-      <strong>5. Moving Arm｜移動臂</strong>
-      <span id="moving"></span>
-    </div>
-    <div class="detail">
-      <strong>6. Measurement｜測量方式</strong>
-      <span id="measurement"></span>
-    </div>
-  </div>
-
-  <!-- Interactive simulator -->
-  <section class="simulator" id="flexionSimulator">
-    <h3>Interactive ROM Simulator｜互動式角度模擬</h3>
-    <p>
-      拖曳滑桿，觀察肩屈曲角度改變時手臂示意位置。
-    </p>
-
-    <div class="current-angle">
-      <span id="flexionAngle">0</span>°
-    </div>
-
-    <div class="simulator-visual">
-      <svg viewBox="0 0 360 280" role="img"
-           aria-label="肩屈曲角度示意圖">
-
-        <!-- Torso -->
-        <path d="M130 65 Q105 115 125 230"
-          fill="none"
-          stroke="#8ba5b8"
-          stroke-width="32"
-          stroke-linecap="round"/>
-
-        <path d="M130 65 Q105 115 125 230"
-          fill="none"
-          stroke="#c7d7e2"
-          stroke-width="24"
-          stroke-linecap="round"/>
-
-        <!-- Shoulder joint -->
-        <circle cx="145" cy="100" r="13"
-          fill="#176b9b"
-          stroke="#ffffff"
-          stroke-width="3"/>
-
-        <!-- Arm rotates around shoulder -->
-        <g id="flexionArm">
-          <line x1="145" y1="100" x2="145" y2="210"
-            stroke="#e0a66d"
-            stroke-width="23"
-            stroke-linecap="round"/>
-
-          <circle cx="145" cy="210" r="9"
-            fill="#bd8051"/>
-
-          <path d="M145 210 Q150 218 160 216"
-            fill="none"
-            stroke="#bd8051"
-            stroke-width="8"
-            stroke-linecap="round"/>
-        </g>
-
-        <text x="170" y="93" font-size="12" fill="#176b9b">
-          Shoulder
-        </text>
-
-        <text x="170" y="110" font-size="12" fill="#176b9b">
-          Joint
-        </text>
-
-        <text x="15" y="255" font-size="11" fill="#526b7d">
-          示意圖｜非實際人體解剖比例
-        </text>
-      </svg>
-    </div>
-
-    <label for="flexionSlider">
-      **Shoulder Flexion Angle｜肩屈曲角度**
-    </label>
-
-    <input
-      type="range"
-      id="flexionSlider"
-      min="0"
-      max="180"
-      step="1"
-      value="0"
-    />
-
-    <div class="simulator-labels">
-      <span>0°</span>
-      <span>90°</span>
-      <span>180°</span>
-    </div>
-
-    <p style="text-align:center">
-      <button type="button" id="resetFlexion">
-        Reset｜重新設定
-      </button>
-    </p>
-
-    <div class="note">
-      <strong>Goniometer Position｜量角器定位重點</strong>
-      <p>
-        Axis：肱骨大結節外側附近。
-      </p>
-      <p>
-        Stationary Arm：平行軀幹中腋線。
-      </p>
-      <p>
-        Moving Arm：沿肱骨外側中線，朝向肱骨外上髁。
-      </p>
-    </div>
-
-    <p class="small">
-      注意：這是簡化的角度教學示意，不代表真實人體關節運動或量角器實際位置。
-    </p>
-  </section>
-
-  <div class="note">
-    <strong>Clinical Tips｜臨床注意事項</strong>
-    <p id="clinicalTips"></p>
-  </div>
-
-  <div class="warning">
-    <strong>Common Errors｜常見錯誤</strong>
-    <p id="errors"></p>
-  </div>
-</section>
-
-<section class="card">
-  <h2>Assessment Reminder｜評估提醒</h2>
-  <ul>
-    <li>測量前向個案解釋操作方式，並取得同意。</li>
-    <li>觀察疼痛、代償動作及活動末端感覺。</li>
-    <li>左右側應使用相同姿勢與測量方式比較。</li>
-    <li>記錄 AROM 與 PROM，並註明疼痛或其他異常發現。</li>
-  </ul>
-</section>
-
-</main>
+</div>
 
 <footer>
-  PT Clinical Assessment Lab｜Educational use
+    PT Clinical Assessment Lab © 2026
 </footer>
 
 <script>
+
 const movements = [
+
 {
- name:"Flexion｜屈曲",
- angle:"參考角度：0–180°",
- description:"上臂在矢狀面向身體前方及上方抬起。",
- position:"個案仰臥或站立，手臂置於身體側邊，手掌朝向身體。",
- stabilization:"固定胸廓，觀察並避免腰椎過度伸展、軀幹後仰及肩胛過早代償。",
- axis:"肩關節外側，靠近肱骨大結節（greater tubercle）。",
- stationary:"平行軀幹中腋線（midaxillary line）。",
- moving:"沿肱骨外側中線，朝向肱骨外上髁（lateral epicondyle）。",
- measurement:"請個案將手臂向前上方抬高，在不適或可達的活動末端讀取角度。",
- tips:"仰臥測量有助於減少軀幹後仰代償。注意肩胛骨上轉與肱骨動作的協調。",
- errors:"軀幹後仰、腰椎過度伸展、肘部彎曲，或量角器未對準肱骨外側中線。"
+    title: "Shoulder Flexion",
+    angle: "0–180°",
+    description: "肩屈曲是上臂在矢狀面向身體前方抬起的動作。",
+    position: "坐姿或仰躺姿勢，手臂置於身體側邊，肘關節伸直。",
+    stabilization: "固定軀幹，避免腰椎過度伸展及身體後仰。",
+    axis: "肱骨大結節外側附近。",
+    stationary: "與軀幹中腋線平行。",
+    moving: "沿肱骨外側中線，指向肱骨外上髁。",
+    measurement: "請受測者將手臂向前上方抬起，觀察肩關節活動度。",
+    tips: "注意軀幹代償、肩胛骨活動及疼痛反應。",
+    errors: "身體後仰、腰椎代償、肘關節彎曲。"
 },
+
 {
- name:"Extension｜伸展",
- angle:"參考角度：0–60°",
- description:"上臂在矢狀面向身體後方移動。",
- position:"個案俯臥，手臂放在身體側邊；也可依評估目的採站姿。",
- stabilization:"固定肩胛骨及胸廓，避免軀幹旋轉或前傾來代償。",
- axis:"肩關節外側，靠近肱骨大結節。",
- stationary:"平行軀幹中腋線。",
- moving:"沿肱骨外側中線，朝向肱骨外上髁。",
- measurement:"請個案將手臂向後抬起，測量肩關節伸展活動範圍。",
- tips:"注意肩胛骨前傾或軀幹移動，避免將軀幹動作誤認為肩關節伸展。",
- errors:"軀幹前傾、肩胛骨過度移動、手臂偏離矢狀面。"
+    title: "Shoulder Extension",
+    angle: "0–60°",
+    description: "肩伸展是上臂在矢狀面向身體後方移動的動作。",
+    position: "俯臥或站姿，手臂自然放在身體旁。",
+    stabilization: "固定軀幹及肩胛帶，避免身體向前傾。",
+    axis: "肱骨大結節外側附近。",
+    stationary: "與軀幹中腋線平行。",
+    moving: "沿肱骨外側中線，指向肱骨外上髁。",
+    measurement: "請受測者將手臂向後抬起。",
+    tips: "觀察是否出現軀幹前傾或肩胛骨代償。",
+    errors: "身體前傾、肘彎曲、肩胛骨過度移動。"
 },
+
 {
- name:"Abduction｜外展",
- angle:"參考角度：0–180°",
- description:"上臂在額狀面向身體外側及上方抬起。",
- position:"個案仰臥或站立，手臂放在身體側邊，手掌朝前或依教材指定姿勢。",
- stabilization:"固定胸廓及肩胛骨下方區域，避免軀幹側彎及過度代償。",
- axis:"肩關節前方，靠近肩峰（anterior aspect of acromion）。",
- stationary:"平行胸骨前方中線（anterior midline of sternum）。",
- moving:"沿肱骨前側中線，朝向肱骨內上髁（medial epicondyle）。",
- measurement:"請個案將手臂向側方抬高，注意動作是否維持在額狀面。",
- tips:"可注意肩胛骨上轉及肱骨外旋的協調。測量時避免軀幹側彎。",
- errors:"軀幹側彎、手臂向前偏離額狀面、肩膀聳起或量角器軸心位置錯誤。"
+    title: "Shoulder Abduction",
+    angle: "0–180°",
+    description: "肩外展是上臂在額狀面向身體外側抬起的動作。",
+    position: "坐姿或仰躺，手臂自然放在身體旁。",
+    stabilization: "固定軀幹，避免側彎及肩胛骨過度代償。",
+    axis: "肩峰前側附近。",
+    stationary: "與胸骨前正中線平行。",
+    moving: "沿肱骨前側中線，指向肱骨內上髁。",
+    measurement: "請受測者將手臂向側方抬起。",
+    tips: "觀察肩胛骨上轉與軀幹側彎。",
+    errors: "軀幹側彎、聳肩、肘關節彎曲。"
 },
+
 {
- name:"Internal Rotation｜內旋",
- angle:"參考角度：0–70°（肩外展約 90°時的常見參考值）",
- description:"在肩外展姿勢下，肱骨向內旋轉。",
- position:"個案仰臥，肩關節外展約 90°，肘關節屈曲 90°；上臂由治療師支撐。",
- stabilization:"固定肩胛骨，避免肩胛骨前傾或離開床面；依需要控制肱骨水平位置。",
- axis:"鷹嘴突（olecranon process）。",
- stationary:"垂直於地面。",
- moving:"沿尺骨方向，朝向尺骨莖突（ulnar styloid）。",
- measurement:"讓前臂向腳側方向移動，帶動肱骨內旋，在活動末端讀取角度。",
- tips:"記錄肩外展角度及測量姿勢。若肩外展不足，可依標準化替代姿勢測量並註明。",
- errors:"肩胛骨前傾、肱骨位置改變、前臂未維持與肘部對齊，或未固定上臂。"
+    title: "Shoulder Internal Rotation",
+    angle: "0–70°",
+    description: "肩內旋是肱骨沿長軸向內旋轉的動作。",
+    position: "仰躺，肩外展約90°，肘彎曲90°。",
+    stabilization: "固定肱骨，避免肩關節水平移動及軀幹代償。",
+    axis: "鷹嘴突附近。",
+    stationary: "垂直於地面。",
+    moving: "沿尺骨外側中線，指向尺骨莖突。",
+    measurement: "前臂向腳側方向移動，觀察肩內旋角度。",
+    tips: "注意肩胛骨是否離開床面。",
+    errors: "肩胛骨前傾、肱骨移動、前臂代償。"
 },
+
 {
- name:"External Rotation｜外旋",
- angle:"參考角度：0–90°（肩外展約 90°時的常見參考值）",
- description:"在肩外展姿勢下，肱骨向外旋轉。",
- position:"個案仰臥，肩關節外展約 90°，肘關節屈曲 90°；上臂由治療師支撐。",
- stabilization:"固定肩胛骨，避免肩胛骨後縮或離開床面，並避免軀幹旋轉。",
- axis:"鷹嘴突（olecranon process）。",
- stationary:"垂直於地面。",
- moving:"沿尺骨方向，朝向尺骨莖突。",
- measurement:"讓前臂向頭側方向移動，帶動肱骨外旋，在活動末端讀取角度。",
- tips:"觀察肩胛骨是否代償。測量時避免強迫個案進入疼痛範圍。",
- errors:"肩胛骨後縮代償、肘部離開支撐面、肩外展角度改變。"
+    title: "Shoulder External Rotation",
+    angle: "0–90°",
+    description: "肩外旋是肱骨沿長軸向外旋轉的動作。",
+    position: "仰躺，肩外展約90°，肘彎曲90°。",
+    stabilization: "固定肱骨，避免肩胛骨代償。",
+    axis: "鷹嘴突附近。",
+    stationary: "垂直於地面。",
+    moving: "沿尺骨外側中線，指向尺骨莖突。",
+    measurement: "前臂向頭部方向移動，觀察肩外旋角度。",
+    tips: "避免肩胛骨前傾及肱骨向前移動。",
+    errors: "肩胛骨代償、肱骨外移、軀幹旋轉。"
 },
+
 {
- name:"Horizontal Adduction｜水平內收",
- angle:"依教材及測量方法而定；常見參考約 0–135°",
- description:"肩關節屈曲約 90°後，上臂水平跨過胸前向對側移動。",
- position:"個案仰臥，肩關節屈曲約 90°，肘關節可保持伸直或依教材指定姿勢。",
- stabilization:"固定胸廓及肩胛骨，避免軀幹旋轉或肩胛骨過度前移。",
- axis:"此動作的量角器定位方式依採用的測量方法而異，應依課程指定教材操作。",
- stationary:"依指定測量方法對齊軀幹或參考線。",
- moving:"依指定測量方法對齊肱骨長軸。",
- measurement:"將手臂水平移向對側肩膀方向，記錄活動範圍及測量方法。",
- tips:"水平內收的測量定義與參考角度在不同教材間可能不同，務必記錄採用的姿勢與方法。",
- errors:"軀幹旋轉、肩胛骨過度前移，或不同測量方法的角度直接混合比較。"
+    title: "Shoulder Horizontal Adduction",
+    angle: "0–135°",
+    description: "肩水平內收是肩關節外展後，上臂在水平面向身體中線移動。",
+    position: "坐姿或仰躺，肩關節外展約90°。",
+    stabilization: "固定軀幹，避免身體旋轉。",
+    axis: "肩峰上方附近。",
+    stationary: "與肩峰連線平行。",
+    moving: "沿肱骨外側中線。",
+    measurement: "請受測者將手臂水平移向對側肩膀。",
+    tips: "觀察肩胛骨及軀幹是否代償。",
+    errors: "身體旋轉、肩胛骨過度移動。"
 }
+
 ];
 
-const menu = document.getElementById("movementMenu");
-
 function showMovement(index) {
-  const m = movements[index];
 
-  document.getElementById("movementTitle").textContent = m.name;
-  document.getElementById("movementDescription").textContent = m.description;
-  document.getElementById("movementAngle").textContent = m.angle;
-  document.getElementById("position").textContent = m.position;
-  document.getElementById("stabilization").textContent = m.stabilization;
-  document.getElementById("axis").textContent = m.axis;
-  document.getElementById("stationary").textContent = m.stationary;
-  document.getElementById("moving").textContent = m.moving;
-  document.getElementById("measurement").textContent = m.measurement;
-  document.getElementById("clinicalTips").textContent = m.tips;
-  document.getElementById("errors").textContent = m.errors;
+    const movement = movements[index];
 
-  document.querySelectorAll(".menu button").forEach((button, i) => {
-    button.classList.toggle("active", i === index);
-  });
+    document.getElementById("movementTitle").textContent = movement.title;
+    document.getElementById("referenceAngle").textContent =
+        "參考角度：" + movement.angle;
 
-  // Simulator is currently designed for shoulder flexion.
-  document.getElementById("flexionSimulator").hidden = index !== 0;
+    document.getElementById("movementDescription").textContent =
+        movement.description;
+
+    document.getElementById("position").textContent = movement.position;
+    document.getElementById("stabilization").textContent = movement.stabilization;
+    document.getElementById("axis").textContent = movement.axis;
+    document.getElementById("stationary").textContent = movement.stationary;
+    document.getElementById("moving").textContent = movement.moving;
+    document.getElementById("measurement").textContent = movement.measurement;
+    document.getElementById("tips").textContent = movement.tips;
+    document.getElementById("errors").textContent = movement.errors;
+
+    document.querySelectorAll(".movement-list button").forEach(
+        (button, i) => {
+            button.classList.toggle("active", i === index);
+        }
+    );
+
+    document.getElementById("flexionSimulator").classList.toggle(
+        "hidden",
+        index !== 0
+    );
+
 }
-
-movements.forEach((movement, index) => {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.textContent = movement.name;
-  button.onclick = () => showMovement(index);
-  menu.appendChild(button);
-});
 
 function updateFlexion(value) {
-  const angle = Number(value);
 
-  document.getElementById("flexionAngle").textContent = angle;
+    const angle = Number(value);
 
-  document.getElementById("flexionArm").setAttribute(
-    "transform",
-    `rotate(${-angle}, 145, 100)`
-  );
+    document.getElementById("flexionAngle").textContent = angle;
+
+    // 肩屈曲示意：移動臂由垂直向下逐漸向右上方旋轉
+    document.getElementById("movingArm").setAttribute(
+        "transform",
+        `rotate(${-angle}, 160, 100)`
+    );
+
+    // 繪製兩臂之間的角度弧線
+    const radius = 42;
+    const radians = angle * Math.PI / 180;
+
+    const startX = 160;
+    const startY = 100 + radius;
+
+    const endX = 160 + radius * Math.sin(radians);
+    const endY = 100 + radius * Math.cos(radians);
+
+    const largeArc = angle > 180 ? 1 : 0;
+
+    const path =
+        `M ${startX} ${startY} ` +
+        `A ${radius} ${radius} 0 ${largeArc} 0 ${endX} ${endY}`;
+
+    document.getElementById("angleArc").setAttribute("d", path);
 }
 
-function resetFlexion() {
-  const slider = document.getElementById("flexionSlider");
-  slider.value = 0;
-  updateFlexion(0);
-}
+const flexionSlider = document.getElementById("flexionSlider");
 
-document.getElementById("flexionSlider").addEventListener(
-  "input",
-  function() {
+flexionSlider.addEventListener("input", function() {
     updateFlexion(this.value);
-  }
-);
+});
 
-document.getElementById("resetFlexion").addEventListener(
-  "click",
-  resetFlexion
-);
+document.getElementById("resetFlexion").addEventListener("click", function() {
+    flexionSlider.value = 0;
+    updateFlexion(0);
+});
 
+// 預設顯示第一個動作
 showMovement(0);
 updateFlexion(0);
+
 </script>
 
 </body>
