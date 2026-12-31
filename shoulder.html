@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shoulder ROM | PT Clinical Assessment Lab</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, "Noto Sans TC", sans-serif;
+  background: #f2f6fa;
+  color: #263b4d;
+  line-height: 1.7;
+}
+header {
+  background: #102a43;
+  color: white;
+  padding: 28px max(6%, calc((100% - 1100px)/2));
+}
+header a { color: #b9d4e8; text-decoration: none; }
+header h1 { margin: 18px 0 4px; font-size: 30px; }
+header p { margin: 0; color: #c6d8e5; }
+main { max-width: 1100px; margin: 28px auto; padding: 0 20px; }
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 23px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 14px #19324a0d;
+}
+h2 { color: #174a70; margin-top: 0; }
+h3 { color: #176b9b; margin-bottom: 6px; }
+.small { color: #6b7f90; font-size: 13px; }
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+.menu button {
+  padding: 14px 10px;
+  border: 1px solid #d5e1e9;
+  border-radius: 9px;
+  background: #f8fbfd;
+  color: #24445e;
+  font-weight: bold;
+  cursor: pointer;
+}
+.menu button.active, .menu button:hover {
+  color: white;
+  background: #176b9b;
+  border-color: #176b9b;
+}
+.angle {
+  display: inline-block;
+  background: #e8f4fb;
+  color: #145b83;
+  padding: 7px 13px;
+  border-radius: 8px;
+  font-weight: bold;
+  margin: 8px 0 14px;
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+.detail {
+  background: #f7fafc;
+  border: 1px solid #e4edf3;
+  padding: 14px;
+  border-radius: 9px;
+}
+.detail strong { color: #174a70; display: block; margin-bottom: 5px; }
+.note {
+  background: #edf6fb;
+  border-left: 4px solid #2582b5;
+  padding: 14px;
+  border-radius: 6px;
+  margin-top: 16px;
+}
+.warning {
+  background: #fff8e9;
+  border-left: 4px solid #d49a32;
+  padding: 14px;
+  border-radius: 6px;
+  margin-top: 16px;
+}
+footer {
+  text-align: center;
+  color: #758696;
+  padding: 25px;
+  font-size: 13px;
+}
+@media(max-width:650px) {
+  header { padding: 22px 20px; }
+  header h1 { font-size: 24px; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .card { padding: 17px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="rom.html">← 返回 ROM 關節活動度首頁</a>
+  <h1>Shoulder ROM</h1>
+  <p>肩關節活動度評估｜Goniometric Measurement</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Shoulder Assessment｜肩關節評估</h2>
+    <p>肩關節活動度評估可觀察上肢在不同方向的活動範圍。測量時應注意個案姿勢、肩胛骨及軀幹代償，並盡可能使用一致的測量姿勢。</p>
+    <p class="small">請選擇下方動作，查看測量步驟與量角器放置方式。</p>
+  </section>
+
+  <section class="card">
+    <h2>Movement Selection｜選擇動作</h2>
+    <div class="menu" id="movementMenu"></div>
+  </section>
+
+  <section class="card">
+    <h2 id="movementTitle">Flexion｜屈曲</h2>
+    <p id="movementDescription"></p>
+    <div class="angle" id="movementAngle"></div>
+
+    <div class="detail-grid">
+      <div class="detail">
+        <strong>1. Patient Position｜個案姿勢</strong>
+        <span id="position"></span>
+      </div>
+      <div class="detail">
+        <strong>2. Stabilization｜固定方式</strong>
+        <span id="stabilization"></span>
+      </div>
+      <div class="detail">
+        <strong>3. Axis｜量角器軸心</strong>
+        <span id="axis"></span>
+      </div>
+      <div class="detail">
+        <strong>4. Stationary Arm｜固定臂</strong>
+        <span id="stationary"></span>
+      </div>
+      <div class="detail">
+        <strong>5. Moving Arm｜移動臂</strong>
+        <span id="moving"></span>
+      </div>
+      <div class="detail">
+        <strong>6. Measurement｜測量方式</strong>
+        <span id="measurement"></span>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Clinical Tips｜臨床注意事項</strong>
+      <p id="clinicalTips"></p>
+    </div>
+
+    <div class="warning">
+      <strong>Common Errors｜常見錯誤</strong>
+      <p id="errors"></p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Assessment Reminder｜評估提醒</h2>
+    <ul>
+      <li>測量前向個案解釋操作方式，並取得同意。</li>
+      <li>觀察疼痛、代償動作及活動末端感覺。</li>
+      <li>左右側應使用相同姿勢與測量方式比較。</li>
+      <li>記錄 AROM 與 PROM，並註明疼痛或其他異常發現。</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  PT Clinical Assessment Lab｜Educational use
+</footer>
+
+<script>
+const movements = [
+{
+ name:"Flexion｜屈曲",
+ angle:"參考角度：0–180°",
+ description:"上臂在矢狀面向身體前方及上方抬起。",
+ position:"個案仰臥或站立，手臂置於身體側邊，手掌朝向身體。",
+ stabilization:"固定胸廓，觀察並避免腰椎過度伸展、軀幹後仰及肩胛過早代償。",
+ axis:"肩關節外側，靠近肱骨大結節（greater tubercle）。",
+ stationary:"平行軀幹中腋線（midaxillary line）。",
+ moving:"沿肱骨外側中線，朝向肱骨外上髁（lateral epicondyle）。",
+ measurement:"請個案將手臂向前上方抬高，在不適或可達的活動末端讀取角度。",
+ tips:"仰臥測量有助於減少軀幹後仰代償。注意肩胛骨上轉與肱骨動作的協調。",
+ errors:"軀幹後仰、腰椎過度伸展、肘部彎曲，或量角器未對準肱骨外側中線。"
+},
+{
+ name:"Extension｜伸展",
+ angle:"參考角度：0–60°",
+ description:"上臂在矢狀面向身體後方移動。",
+ position:"個案俯臥，手臂放在身體側邊；也可依評估目的採站姿。",
+ stabilization:"固定肩胛骨及胸廓，避免軀幹旋轉或前傾來代償。",
+ axis:"肩關節外側，靠近肱骨大結節。",
+ stationary:"平行軀幹中腋線。",
+ moving:"沿肱骨外側中線，朝向肱骨外上髁。",
+ measurement:"請個案將手臂向後抬起，測量肩關節伸展活動範圍。",
+ tips:"注意肩胛骨前傾或軀幹移動，避免將軀幹動作誤認為肩關節伸展。",
+ errors:"軀幹前傾、肩胛骨過度移動、手臂偏離矢狀面。"
+},
+{
+ name:"Abduction｜外展",
+ angle:"參考角度：0–180°",
+ description:"上臂在額狀面向身體外側及上方抬起。",
+ position:"個案仰臥或站立，手臂放在身體側邊，手掌朝前或依教材指定姿勢。",
+ stabilization:"固定胸廓及肩胛骨下方區域，避免軀幹側彎及過度代償。",
+ axis:"肩關節前方，靠近肩峰（anterior aspect of acromion）。",
+ stationary:"平行胸骨前方中線（anterior midline of sternum）。",
+ moving:"沿肱骨前側中線，朝向肱骨內上髁（medial epicondyle）。",
+ measurement:"請個案將手臂向側方抬高，注意動作是否維持在額狀面。",
+ tips:"可注意肩胛骨上轉及肱骨外旋的協調。測量時避免軀幹側彎。",
+ errors:"軀幹側彎、手臂向前偏離額狀面、肩膀聳起或量角器軸心位置錯誤。"
+},
+{
+ name:"Internal Rotation｜內旋",
+ angle:"參考角度：0–70°（肩外展約 90°時的常見參考值）",
+ description:"在肩外展姿勢下，肱骨向內旋轉。",
+ position:"個案仰臥，肩關節外展約 90°，肘關節屈曲 90°；上臂由治療師支撐。",
+ stabilization:"固定肩胛骨，避免肩胛骨前傾或離開床面；依需要控制肱骨水平位置。",
+ axis:"鷹嘴突（olecranon process）。",
+ stationary:"垂直於地面。",
+ moving:"沿尺骨方向，朝向尺骨莖突（ulnar styloid）。",
+ measurement:"讓前臂向腳側方向移動，帶動肱骨內旋，在活動末端讀取角度。",
+ tips:"記錄肩外展角度及測量姿勢。若肩外展不足，可依標準化替代姿勢測量並註明。",
+ errors:"肩胛骨前傾、肱骨位置改變、前臂未維持與肘部對齊，或未固定上臂。"
+},
+{
+ name:"External Rotation｜外旋",
+ angle:"參考角度：0–90°（肩外展約 90°時的常見參考值）",
+ description:"在肩外展姿勢下，肱骨向外旋轉。",
+ position:"個案仰臥，肩關節外展約 90°，肘關節屈曲 90°；上臂由治療師支撐。",
+ stabilization:"固定肩胛骨，避免肩胛骨後縮或離開床面，並避免軀幹旋轉。",
+ axis:"鷹嘴突（olecranon process）。",
+ stationary:"垂直於地面。",
+ moving:"沿尺骨方向，朝向尺骨莖突。",
+ measurement:"讓前臂向頭側方向移動，帶動肱骨外旋，在活動末端讀取角度。",
+ tips:"觀察肩胛骨是否代償。測量時避免強迫個案進入疼痛範圍。",
+ errors:"肩胛骨後縮代償、肘部離開支撐面、肩外展角度改變。"
+},
+{
+ name:"Horizontal Adduction｜水平內收",
+ angle:"依教材及測量方法而定；常見參考約 0–135°",
+ description:"肩關節屈曲約 90°後，上臂水平跨過胸前向對側移動。",
+ position:"個案仰臥，肩關節屈曲約 90°，肘關節可保持伸直或依教材指定姿勢。",
+ stabilization:"固定胸廓及肩胛骨，避免軀幹旋轉或肩胛骨過度前移。",
+ axis:"此動作的量角器定位方式依採用的測量方法而異，應依課程指定教材操作。",
+ stationary:"依指定測量方法對齊軀幹或參考線。",
+ moving:"依指定測量方法對齊肱骨長軸。",
+ measurement:"將手臂水平移向對側肩膀方向，記錄活動範圍及測量方法。",
+ tips:"水平內收的測量定義與參考角度在不同教材間可能不同，務必記錄採用的姿勢與方法。",
+ errors:"軀幹旋轉、肩胛骨過度前移，或不同測量方法的角度直接混合比較。"
+}
+];
+
+const menu = document.getElementById("movementMenu");
+
+function showMovement(index) {
+  const m = movements[index];
+  document.getElementById("movementTitle").textContent = m.name;
+  document.getElementById("movementDescription").textContent = m.description;
+  document.getElementById("movementAngle").textContent = m.angle;
+  document.getElementById("position").textContent = m.position;
+  document.getElementById("stabilization").textContent = m.stabilization;
+  document.getElementById("axis").textContent = m.axis;
+  document.getElementById("stationary").textContent = m.stationary;
+  document.getElementById("moving").textContent = m.moving;
+  document.getElementById("measurement").textContent = m.measurement;
+  document.getElementById("clinicalTips").textContent = m.tips;
+  document.getElementById("errors").textContent = m.errors;
+
+  document.querySelectorAll(".menu button").forEach((button, i) => {
+    button.classList.toggle("active", i === index);
+  });
+}
+
+movements.forEach((movement, index) => {
+  const button = document.createElement("button");
+  button.textContent = movement.name;
+  button.onclick = () => showMovement(index);
+  menu.appendChild(button);
+});
+
+showMovement(0);
+</script>
+</body>
+</html>
