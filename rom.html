@@ -1,10 +1,11 @@
 
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROM 關節活動度評估 | PT Clinical Assessment Lab</title>
+<title>Shoulder ROM | PT Clinical Assessment Lab</title>
+
 <style>
 * { box-sizing: border-box; }
 
@@ -26,15 +27,13 @@ header a {
   text-decoration: none;
 }
 
-header h1 { margin-bottom: 8px; }
-
 main {
-  max-width: 1050px;
+  max-width: 1100px;
   margin: 30px auto;
   padding: 0 20px;
 }
 
-.intro, .section, .joint-card {
+section, .movement-card {
   background: white;
   padding: 24px;
   border-radius: 14px;
@@ -44,21 +43,18 @@ main {
 
 h2 { color: #17618a; }
 
-.joint-grid {
+.grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
   gap: 16px;
 }
 
-.joint-card h3 { margin-top: 0; color: #17618a; }
+.movement-card h3 { color: #17618a; }
 
-.tag {
-  display: inline-block;
-  background: #e5f2fb;
+.angle {
+  font-size: 25px;
+  font-weight: bold;
   color: #17618a;
-  padding: 5px 10px;
-  border-radius: 20px;
-  font-size: 13px;
 }
 
 button {
@@ -74,7 +70,25 @@ button:hover { background: #104766; }
 
 .details {
   display: none;
-  margin-top: 12px;
+  margin-top: 15px;
+  line-height: 1.8;
+  border-top: 1px solid #dce7f0;
+  padding-top: 12px;
+}
+
+.tag {
+  display: inline-block;
+  background: #e5f2fb;
+  color: #17618a;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.note {
+  background: #fff7e8;
+  padding: 15px;
+  border-radius: 10px;
   line-height: 1.8;
 }
 
@@ -90,121 +104,146 @@ footer {
 
 <header>
   <a href="index.html">← 返回首頁</a>
-  <h1>ROM 關節活動度評估</h1>
+  <h1>Shoulder ROM 肩關節活動度評估</h1>
   <p>Range of Motion Assessment</p>
 </header>
 
 <main>
 
-  <section class="intro">
-    <span class="tag">Physical Therapy</span>
-    <h2>什麼是 ROM？</h2>
-    <p>
-      ROM（Range of Motion）是指關節在特定平面內可以活動的範圍。
-      物理治療師會透過關節活動度測量，了解個案的活動能力及可能的關節限制。
-    </p>
-  </section>
+<section>
+  <span class="tag">Clinical Assessment</span>
+  <h2>肩關節 ROM 評估介紹</h2>
+  <p>
+    肩關節活動度評估可了解個案肩部的活動範圍、
+    疼痛反應及可能的活動限制。
+  </p>
+  <p>
+    測量時可使用 Goniometer（量角器），
+    並依照標準姿勢、軸心及量角器兩臂位置進行測量。
+  </p>
+</section>
 
-  <section class="section">
-    <h2>ROM 評估種類</h2>
-    <div class="joint-grid">
+<section>
+  <h2>肩關節常見測量動作</h2>
 
-      <div class="joint-card">
-        <h3>AROM</h3>
-        <span class="tag">Active ROM</span>
-        <p>主動關節活動度</p>
-        <button onclick="showDetail('arom')">查看說明</button>
-        <div class="details" id="arom">
-          由個案自行收縮肌肉，主動帶動關節完成動作。
-          可觀察活動範圍、動作品質及是否出現疼痛。
-        </div>
-      </div>
+  <div class="grid">
 
-      <div class="joint-card">
-        <h3>PROM</h3>
-        <span class="tag">Passive ROM</span>
-        <p>被動關節活動度</p>
-        <button onclick="showDetail('prom')">查看說明</button>
-        <div class="details" id="prom">
-          由治療師或外力帶動關節活動，個案盡量放鬆。
-          可評估關節活動範圍、終末感及疼痛反應。
-        </div>
-      </div>
-
-      <div class="joint-card">
-        <h3>AAROM</h3>
-        <span class="tag">Active-Assisted ROM</span>
-        <p>主動輔助關節活動度</p>
-        <button onclick="showDetail('aarom')">查看說明</button>
-        <div class="details" id="aarom">
-          個案主動參與動作，但需要治療師或器具提供部分協助。
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="section">
-    <h2>常見關節評估項目</h2>
-    <div class="joint-grid">
-      <div class="joint-card">
-        <h3>Shoulder 肩關節</h3>
-        <p>Flexion、Extension、Abduction、Internal Rotation、External Rotation</p>
-      </div>
-
-      <div class="joint-card">
-        <h3>Elbow 肘關節</h3>
-        <p>Flexion、Extension、Pronation、Supination</p>
-      </div>
-
-      <div class="joint-card">
-        <h3>Wrist 手腕</h3>
-        <p>Flexion、Extension、Radial Deviation、Ulnar Deviation</p>
-      </div>
-
-      <div class="joint-card">
-        <h3>Hip 髖關節</h3>
-        <p>Flexion、Extension、Abduction、Adduction、Rotation</p>
-      </div>
-
-      <div class="joint-card">
-        <h3>Knee 膝關節</h3>
-        <p>Flexion、Extension</p>
-      </div>
-
-      <div class="joint-card">
-        <h3>Ankle 踝關節</h3>
-        <p>Dorsiflexion、Plantarflexion、Inversion、Eversion</p>
+    <div class="movement-card">
+      <h3>Shoulder Flexion</h3>
+      <p>肩關節屈曲</p>
+      <div class="angle">0°–180°</div>
+      <button onclick="toggle('flexion')">查看測量方法</button>
+      <div class="details" id="flexion">
+        <p><b>Patient Position：</b>仰躺，手臂置於身體旁。</p>
+        <p><b>Axis：</b>肱骨大結節（Greater tubercle）。</p>
+        <p><b>Stationary Arm：</b>平行軀幹中腋線。</p>
+        <p><b>Moving Arm：</b>沿肱骨外側中線，朝向外上髁。</p>
+        <p><b>Movement：</b>手臂向前上方抬高。</p>
+        <p><b>注意：</b>避免腰椎過度伸展及肩胛代償。</p>
       </div>
     </div>
-  </section>
 
-  <section class="section">
-    <h2>使用量角器測量的基本原則</h2>
-    <ol>
-      <li>向個案解釋測量目的及動作。</li>
-      <li>將個案擺放在適當的測量姿勢。</li>
-      <li>確認固定端（Fulcrum）的位置。</li>
-      <li>對準量角器的固定臂及移動臂。</li>
-      <li>引導個案完成指定關節動作。</li>
-      <li>記錄測量角度、疼痛及其他觀察結果。</li>
-    </ol>
-    <p>
-      注意：實際測量位置及正常參考值會依關節、動作與測量標準而不同。
-    </p>
-  </section>
+    <div class="movement-card">
+      <h3>Shoulder Extension</h3>
+      <p>肩關節伸展</p>
+      <div class="angle">0°–60°</div>
+      <button onclick="toggle('extension')">查看測量方法</button>
+      <div class="details" id="extension">
+        <p><b>Patient Position：</b>俯臥，手臂置於身體旁。</p>
+        <p><b>Axis：</b>肱骨大結節。</p>
+        <p><b>Stationary Arm：</b>平行軀幹中腋線。</p>
+        <p><b>Moving Arm：</b>沿肱骨外側中線，朝向外上髁。</p>
+        <p><b>Movement：</b>手臂向身體後方抬高。</p>
+        <p><b>注意：</b>避免軀幹旋轉或肩胛過度代償。</p>
+      </div>
+    </div>
+
+    <div class="movement-card">
+      <h3>Shoulder Abduction</h3>
+      <p>肩關節外展</p>
+      <div class="angle">0°–180°</div>
+      <button onclick="toggle('abduction')">查看測量方法</button>
+      <div class="details" id="abduction">
+        <p><b>Patient Position：</b>仰躺，手臂放在身體旁。</p>
+        <p><b>Axis：</b>肩峰前側（Anterior aspect of acromion）。</p>
+        <p><b>Stationary Arm：</b>平行胸骨。</p>
+        <p><b>Moving Arm：</b>沿肱骨前側中線，朝向內上髁。</p>
+        <p><b>Movement：</b>手臂向身體側方抬高。</p>
+        <p><b>注意：</b>避免軀幹側彎及肩胛過度代償。</p>
+      </div>
+    </div>
+
+    <div class="movement-card">
+      <h3>Shoulder External Rotation</h3>
+      <p>肩關節外旋</p>
+      <div class="angle">0°–90°</div>
+      <button onclick="toggle('external')">查看測量方法</button>
+      <div class="details" id="external">
+        <p><b>Patient Position：</b>仰躺，肩外展90°、肘屈曲90°。</p>
+        <p><b>Axis：</b>鷹嘴（Olecranon）。</p>
+        <p><b>Stationary Arm：</b>垂直於地面。</p>
+        <p><b>Moving Arm：</b>沿尺骨外側，朝向尺骨莖突。</p>
+        <p><b>Movement：</b>前臂向頭部方向旋轉。</p>
+        <p><b>注意：</b>穩定肩胛骨，避免肩胛前傾或後傾代償。</p>
+      </div>
+    </div>
+
+    <div class="movement-card">
+      <h3>Shoulder Internal Rotation</h3>
+      <p>肩關節內旋</p>
+      <div class="angle">0°–70°</div>
+      <button onclick="toggle('internal')">查看測量方法</button>
+      <div class="details" id="internal">
+        <p><b>Patient Position：</b>仰躺，肩外展90°、肘屈曲90°。</p>
+        <p><b>Axis：</b>鷹嘴（Olecranon）。</p>
+        <p><b>Stationary Arm：</b>垂直於地面。</p>
+        <p><b>Moving Arm：</b>沿尺骨外側，朝向尺骨莖突。</p>
+        <p><b>Movement：</b>前臂向腳部方向旋轉。</p>
+        <p><b>注意：</b>固定肩胛骨，避免肩胛前傾代償。</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2>臨床測量注意事項</h2>
+  <div class="note">
+    1. 測量前先向個案解釋操作流程。<br>
+    2. 確認個案是否有疼痛或活動禁忌。<br>
+    3. 盡量維持標準測量姿勢。<br>
+    4. 適當固定近端肢段，減少代償動作。<br>
+    5. 記錄活動角度、疼痛及動作品質。<br>
+    6. 主動與被動 ROM 應分開記錄。
+  </div>
+</section>
+
+<section>
+  <h2>ROM 紀錄範例</h2>
+  <p>右肩關節屈曲：AROM 150°，PROM 165°。</p>
+  <p>以上為教學示例，不代表正常值或診斷結果。</p>
+</section>
+
+<section>
+  <h2>學習提醒</h2>
+  <p>
+    參考角度會因測量方法、個體差異及教材標準而不同。
+    實際臨床應遵循使用的量角器測量規範及指導老師要求。
+  </p>
+</section>
 
 </main>
 
 <footer>
-  PT Clinical Assessment Lab | ROM Learning Module
+  PT Clinical Assessment Lab | Shoulder ROM
+  <br>Educational use only
 </footer>
 
 <script>
-function showDetail(id) {
-  const detail = document.getElementById(id);
-  detail.style.display =
-    detail.style.display === "block" ? "none" : "block";
+function toggle(id) {
+  const element = document.getElementById(id);
+  element.style.display =
+    element.style.display === "block" ? "none" : "block";
 }
 </script>
 
