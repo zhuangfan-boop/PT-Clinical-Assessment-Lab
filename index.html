@@ -3,220 +3,199 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PT Clinical Assessment Lab — 3D 醫學中心實習沙盒</title>
+  <title>中部綜合醫學中心｜臨床訓練 3D 沙盒</title>
   <style>
-    :root {
-      --navy: #0f2942;
-      --blue: #176b9b;
-      --teal: #0f766e;
-      --bg: #eef4f9;
-      --card: #ffffff;
-      --border: #d5e2ee;
-      --text: #1b2d42;
-      --muted: #5a6f85;
-      --danger: #b91c1c;
-      --warn: #b45309;
-      --ok: #15803d;
-    }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Segoe UI", "Noto Sans TC", sans-serif; background: var(--bg); color: var(--text); }
-    header {
-      background: var(--navy); color: #fff; padding: 16px 5%;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-    }
-    header h1 { margin: 0; font-size: 21px; }
-    header p { margin: 2px 0 0; font-size: 12px; color: #cde2f5; }
-    main { max-width: 1320px; margin: 22px auto; padding: 0 16px; }
-    .hero { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 20px; }
-    .modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; cursor: pointer; }
-    .card:hover { border-color: var(--blue); transform: translateY(-2px); }
-    button { background: var(--blue); color: #fff; border: 0; border-radius: 8px; padding: 8px 13px; font-size: 13px; cursor: pointer; }
-    button.teal { background: var(--teal); font-weight: 600; }
-    button.secondary { background: #e3edf6; color: var(--navy); }
-    button.secondary.active { background: var(--navy); color: #fff; }
-    button.warn { background: var(--warn); }
-    button.danger { background: var(--danger); }
-    button.ok { background: var(--ok); }
-    #detail { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-top: 18px; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; font-family: "Segoe UI", "Noto Sans TC", sans-serif; background: #0e1a26; color: #f1f6fb; }
+    #scene { width: 100%; height: 100%; display: block; }
 
-    #sandbox-3d { display: none; }
-    .hud {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;
-    }
-    .pills { display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; }
-    .pill { background: #edf4fa; border: 1px solid #cbdeee; border-radius: 999px; padding: 4px 10px; font-weight: 600; }
-    .pill.alert { background: #fee2e2; border-color: #fca5a5; color: var(--danger); }
-    .stage-wrap { position: relative; border-radius: 16px; overflow: hidden; border: 2px solid #c3d5e6; background: #0b1928; height: 540px; }
-    #three-canvas { width: 100%; height: 100%; display: block; }
-    .overlay-top {
-      position: absolute; top: 12px; left: 12px; right: 12px;
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; pointer-events: none;
-    }
-    .overlay-top > * { pointer-events: auto; }
-    .floor-tabs { display: flex; gap: 6px; flex-wrap: wrap; background: rgba(15,41,66,0.78); padding: 6px; border-radius: 10px; }
-    .monitor-card {
-      background: rgba(11,25,40,0.86); color: #e6f4ff; border: 1px solid rgba(148,197,233,0.35);
-      border-radius: 10px; padding: 8px 12px; font-size: 12px; min-width: 220px;
-    }
-    .overlay-bottom {
-      position: absolute; left: 12px; right: 12px; bottom: 12px;
-      display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; pointer-events: none;
-    }
-    @media (max-width: 900px) { .overlay-bottom { grid-template-columns: 1fr; } }
-    .ticker, .prompt-bar {
-      pointer-events: auto; background: rgba(15,41,66,0.84); color: #f1f7fc;
-      border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.45;
+    /* 玻璃擬態卡片（沿用截圖風格） */
+    .glass {
+      background: rgba(20, 34, 49, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(180, 210, 235, 0.22);
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
     }
 
-    /* 床邊 3D 工作台抽屜 */
-    .drawer {
-      display: none; position: fixed; right: 16px; top: 76px; bottom: 16px; width: 390px; max-width: calc(100vw - 32px);
-      background: #fff; border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
-      z-index: 40; padding: 16px; overflow-y: auto;
+    /* 左上：臨床個案任務卡 */
+    #case-card {
+      position: fixed; top: 18px; left: 18px; width: 270px; padding: 16px 18px; z-index: 10;
+      line-height: 1.65; font-size: 14px;
     }
-    .drawer.open { display: block; }
-    .drawer h3 { margin: 0 0 6px; color: var(--navy); }
-    .sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
-    .sec { font-size: 12.5px; font-weight: 700; color: var(--blue); margin: 12px 0 6px; }
-    .row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .body-map {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 6px 0;
+    #case-card h2 { margin: 0 0 8px; font-size: 16px; color: #fff; }
+    #case-card .row { color: #dbe9f4; }
+
+    /* 右上：臨床老師＋樓層切換（不再蓋到按鈕） */
+    #teacher-wrap {
+      position: fixed; top: 18px; right: 18px; width: 320px; z-index: 10;
+      display: flex; flex-direction: column; gap: 10px;
     }
-    .zone-btn { background: #eef5fb; color: var(--navy); border: 1px solid #c5d9ea; font-size: 12px; padding: 7px 6px; }
-    .zone-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
-    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(9,20,33,0.6); z-index: 60; align-items: center; justify-content: center; padding: 16px; }
-    .modal-bg.open { display: flex; }
-    .modal { background: #fff; border-radius: 16px; max-width: 580px; width: 100%; padding: 20px; max-height: 84vh; overflow-y: auto; }
+    #teacher-card { padding: 16px 18px; line-height: 1.6; font-size: 14px; }
+    #teacher-card h3 { margin: 0 0 6px; font-size: 15px; }
+    .top-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+
+    /* 按鈕樣式 */
+    .btn {
+      border: 0; border-radius: 12px; padding: 10px 16px; font-weight: 700; font-size: 14px;
+      cursor: pointer; transition: transform .12s, filter .12s;
+    }
+    .btn:hover { filter: brightness(1.06); }
+    .btn:active { transform: scale(0.97); }
+    .btn-gold { background: #e0b457; color: #19222c; }
+    .btn-dark { background: rgba(20, 34, 49, 0.88); color: #eef5fb; border: 1px solid rgba(180,210,235,0.28); }
+    .btn-teal { background: #0f766e; color: #fff; }
+    .btn-warn { background: #b45309; color: #fff; }
+
+    /* 中央開始探索 */
+    #start-overlay {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      z-index: 20; pointer-events: none;
+    }
+    #start-btn { pointer-events: auto; padding: 16px 34px; font-size: 20px; border-radius: 16px; }
+    .hidden { display: none !important; }
+
+    /* 左下：電腦操作＋搖桿 */
+    #controls-card {
+      position: fixed; left: 18px; bottom: 18px; width: 215px; padding: 14px 16px; z-index: 10;
+      font-size: 13px; line-height: 1.65;
+    }
+    #controls-card h4 { margin: 0 0 6px; font-size: 14px; }
+    #joystick {
+      width: 96px; height: 96px; border-radius: 50%; margin-top: 10px;
+      border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.06);
+      position: relative; touch-action: none;
+    }
+    #stick {
+      width: 38px; height: 38px; border-radius: 50%; background: rgba(224,180,87,0.85);
+      position: absolute; left: 29px; top: 29px;
+    }
+
+    /* 右下：分開排列，不重疊 */
+    #bottom-right {
+      position: fixed; right: 18px; bottom: 18px; z-index: 10;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+    }
+    #status-pill { padding: 10px 16px; font-size: 13px; }
+    .action-cluster { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .round-btn {
+      width: 58px; height: 58px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(20, 34, 49, 0.88); color: #fff; font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+
+    /* 樓層列（放在左上卡片下方） */
+    #floor-bar {
+      position: fixed; top: 245px; left: 18px; z-index: 10;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .floor-btn { padding: 7px 12px; font-size: 12px; text-align: left; }
+    .floor-btn.active { background: #e0b457; color: #19222c; }
+
+    /* 床邊操作抽屜（按 E 或點互動才開） */
+    #drawer {
+      position: fixed; right: 18px; top: 18px; bottom: 132px; width: 340px; max-width: calc(100vw - 36px);
+      z-index: 30; padding: 16px; overflow-y: auto;
+    }
+    #drawer h3 { margin: 0 0 6px; font-size: 16px; }
+    .sec { font-size: 12px; color: #9ec5e5; margin: 12px 0 6px; font-weight: 700; }
+    .chip-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .chip {
+      padding: 7px 8px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08); color: #f1f6fb; font-size: 12px; cursor: pointer;
+    }
+    .chip.active { background: #0f766e; border-color: #34d399; }
+    .log { margin-top: 10px; font-size: 12px; color: #cfe3f4; background: rgba(0,0,0,0.25); padding: 8px; border-radius: 8px; max-height: 110px; overflow-y: auto; white-space: pre-wrap; }
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <h1>PT Clinical Assessment Lab</h1>
-      <p>保留 5 大複習模組 · 醫學中心 3D 實習沙盒（Three.js）</p>
-    </div>
-    <button class="teal" onclick="enter3D()">🏥 進入 3D 實習現場</button>
-  </header>
+  <canvas id="scene"></canvas>
 
-  <main>
-    <div id="home-view">
-      <section class="hero">
-        <h2 style="margin:0 0 6px;color:var(--blue);">Welcome to Clinical Assessment Lab</h2>
-        <p style="margin:0;color:var(--muted);">先複習理論，或直接走進 3D 醫學中心跨樓層跑病房、貼電療、調站立床與應對抽痰中斷。</p>
-        <div class="row" style="margin-top:14px;">
-          <button class="teal" onclick="enter3D()">🏥 進入 3D 實習現場</button>
-          <button class="secondary" onclick="openModule('ROM')">複習 ROM</button>
-        </div>
-      </section>
-      <section class="modules">
-        <div class="card" onclick="openModule('ROM')"><h3>📐 ROM</h3><p>關節活動度與量角器操作。</p><button>開始學習</button></div>
-        <div class="card" onclick="openModule('MMT')"><h3>💪 MMT</h3><p>徒手肌力測試與分級。</p><button>開始學習</button></div>
-        <div class="card" onclick="openModule('Special Tests')"><h3>🦴 Special Tests</h3><p>骨科特殊測試與判讀。</p><button>開始學習</button></div>
-        <div class="card" onclick="openModule('Neurological')"><h3>🧠 Neurological</h3><p>感覺、反射、張力與神經評估。</p><button>開始學習</button></div>
-        <div class="card" onclick="openModule('Functional')"><h3>🚶 Functional</h3><p>步態、平衡與功能性轉位。</p><button>開始學習</button></div>
-      </section>
-      <section id="detail"></section>
-    </div>
+  <section id="case-card" class="glass">
+    <h2>📋 臨床個案任務｜<span id="case-code">Case 01</span></h2>
+    <div class="row" id="case-patient">患者：45 歲男性</div>
+    <div class="row" id="case-cc">主訴：右肩疼痛</div>
+    <div class="row" id="case-task">任務：完成 Shoulder Flexion</div>
+    <div class="row" id="case-rom">ROM 評估</div>
+    <div class="row" id="case-status">目前狀態：已進入醫院，請探索治療室。</div>
+  </section>
 
-    <section id="sandbox-3d">
-      <div class="hud">
-        <div class="pills">
-          <span class="pill" id="p-floor">3F 骨科</span>
-          <span class="pill" id="p-hygiene">手部：未清潔</span>
-          <span class="pill" id="p-trust">信任/評分：75</span>
-          <span class="pill" id="p-warn">同梯退站警戒：0/100</span>
-          <span class="pill" id="p-alarm">監測：正常</span>
-        </div>
-        <div class="row">
-          <button class="warn" onclick="openCasePicker()">📋 老師丟案</button>
-          <button class="ok" onclick="openQuiz()">🎤 上台抽考</button>
-          <button class="secondary" onclick="toggleDrawer(true)">🧰 床邊工作台</button>
-          <button class="secondary" onclick="exit3D()">← 回首頁</button>
-        </div>
-      </div>
+  <div id="floor-bar">
+    <button class="btn btn-dark floor-btn active" data-floor="ortho">3F 骨科／電療</button>
+    <button class="btn btn-dark floor-btn" data-floor="neuro">5F 腦中風／氣切</button>
+    <button class="btn btn-dark floor-btn" data-floor="icu">8F ICU／拔管</button>
+    <button class="btn btn-dark floor-btn" data-floor="peds">2F 小兒／早療</button>
+  </div>
 
-      <div class="stage-wrap">
-        <canvas id="three-canvas"></canvas>
-        <div class="overlay-top">
-          <div class="floor-tabs" id="floor-tabs"></div>
-          <div class="monitor-card" id="monitor-card">
-            <div><strong>床邊監測</strong></div>
-            <div id="m-vitals">SpO2 98% · HR 78 · Pain 5/10</div>
-            <div id="m-tilt">站立床角度：0° · 抽痰：無</div>
-          </div>
-        </div>
-        <div class="overlay-bottom">
-          <div class="ticker" id="ticker">拖曳滑鼠轉視角、滾輪縮放、WASD 走位、靠近床位/器材/老師按 E 或直接點物件開工作台。</div>
-          <div class="prompt-bar" id="case-cue">目前交班：等待老師丟案或直接走近 08 床。</div>
-        </div>
-      </div>
+  <div id="teacher-wrap">
+    <section id="teacher-card" class="glass">
+      <h3>🧑‍⚕️ <span id="teacher-name">臨床老師</span></h3>
+      <div id="teacher-msg">歡迎加入中部綜合醫學中心。請先熟悉治療室環境，再靠近患者。</div>
     </section>
-  </main>
+    <div class="top-actions">
+      <button id="view-btn" class="btn btn-gold">切換視角 V</button>
+      <button id="quiz-btn" class="btn btn-teal">抽考／交班</button>
+    </div>
+  </div>
 
-  <!-- 床邊 3D 工作台 -->
-  <aside class="drawer" id="drawer">
+  <div id="start-overlay">
+    <button id="start-btn" class="btn btn-gold">開始探索</button>
+  </div>
+
+  <section id="controls-card" class="glass">
+    <h4>電腦操作</h4>
+    <div>WASD：移動</div>
+    <div>滑鼠：轉動視角</div>
+    <div>V：切換視角</div>
+    <div>E：與患者互動</div>
+    <div>Shift：跑步</div>
+    <div id="joystick"><div id="stick"></div></div>
+  </section>
+
+  <div id="bottom-right">
+    <div class="action-cluster">
+      <button id="interact-btn" class="btn btn-gold">互動</button>
+      <button id="cam-round" class="round-btn">切換<br>視角</button>
+      <button id="act-round" class="round-btn">床邊<br>操作</button>
+    </div>
+    <div id="status-pill" class="glass">中部綜合醫學中心｜臨床訓練</div>
+  </div>
+
+  <aside id="drawer" class="glass hidden">
     <div style="display:flex;justify-content:space-between;align-items:center;">
-      <h3 id="d-title">床邊操作台</h3>
-      <button class="secondary" onclick="toggleDrawer(false)">✕</button>
-    </div>
-    <div class="sub" id="d-sub">手部狀態、貼片定位、PROM 血氧警報與抽痰讓位都在這裡。</div>
-
-    <div class="sec">1. 手部防護（不鎖死，後果寫入紀錄）</div>
-    <div class="row">
-      <button class="secondary" onclick="setHygiene('clean')">乾洗手</button>
-      <button class="secondary" onclick="setHygiene('glove')">戴手套</button>
-      <button class="secondary" onclick="setHygiene('change')">跨床換手套</button>
-      <button class="secondary" onclick="setHygiene('off')">脫手套</button>
+      <h3>床邊操作台</h3>
+      <button id="close-drawer" class="btn btn-dark" style="padding:5px 10px;">✕</button>
     </div>
 
-    <div class="sec">2. 電療貼片定位（骨科）／部位觸碰</div>
-    <div class="body-map" id="zone-map"></div>
-    <div class="row">
-      <button onclick="applyPad()">貼上電極片/開機</button>
-      <button class="secondary" onclick="checkTransfer()">確認轉位帶與承重</button>
+    <div class="sec">手部防護（跨床不換手套會記污染）</div>
+    <div class="chip-grid">
+      <button class="chip" data-hygiene="clean">乾洗手</button>
+      <button class="chip" data-hygiene="glove">戴手套</button>
+      <button class="chip" data-hygiene="swap">換新手套</button>
+      <button class="chip" data-hygiene="off">脫手套</button>
     </div>
 
-    <div class="sec">3. 神經／ICU 器材與 PROM</div>
-    <label style="font-size:12px;">站立床傾斜角度：<strong id="tilt-label">0°</strong></label>
-    <input type="range" id="tilt-range" min="0" max="75" value="0" style="width:100%;" oninput="onTilt(this.value)" />
-    <div class="row" style="margin-top:6px;">
-      <button onclick="doProm('gentle')">溫和 PROM</button>
-      <button class="danger" onclick="doProm('force')">硬拉 PROM</button>
-      <button class="secondary" onclick="doSandbag()">丟沙包平衡</button>
-      <button class="ok" onclick="pauseForCare()">暫停/讓位抽痰</button>
+    <div class="sec">骨科電療貼片定位／轉位</div>
+    <div class="chip-grid">
+      <button class="chip" onclick="runAction('tens_ok')">貼前三角肌（安全）</button>
+      <button class="chip warn" onclick="runAction('tens_bad')">貼傷口旁（踩雷）</button>
+      <button class="chip" onclick="runAction('transfer')">床邊轉位＋護管</button>
+      <button class="chip" onclick="runAction('sandbag')">丟沙包平衡</button>
     </div>
 
-    <div class="sec">4. 現場對話／應對</div>
-    <div id="d-chat" style="background:#f5f9fc;border:1px solid var(--border);border-radius:8px;padding:8px;font-size:12px;max-height:130px;overflow-y:auto;white-space:pre-wrap;"></div>
-    <form class="row" style="margin-top:6px;" onsubmit="sendLine(event)">
-      <input id="d-input" placeholder="對病患/看護/白目同學說..." style="flex:1;border:1px solid #c5d9ea;border-radius:8px;padding:6px 8px;font-size:12px;" />
-      <button type="submit">送出</button>
-    </form>
+    <div class="sec">站立床角度（同步 3D 傾斜）</div>
+    <input id="tilt-slider" type="range" min="0" max="75" value="0" style="width:100%;" />
+    <div style="font-size:12px;margin-top:4px;">角度：<strong id="tilt-val">0°</strong> · SpO2：<strong id="spo2-val">98%</strong> · 退站警戒：<strong id="warn-val">0/100</strong></div>
+
+    <div class="sec">PROM 與抽痰應變</div>
+    <div class="chip-grid">
+      <button class="chip" onclick="runAction('prom_soft')">溫和 PROM</button>
+      <button class="chip" onclick="runAction('prom_hard')">硬拉 PROM</button>
+      <button class="chip" onclick="runAction('pause_suction')">暫停／讓位抽痰</button>
+      <button class="chip" onclick="runAction('peer_slip')">同梯失言事件</button>
+    </div>
+
+    <div id="action-log" class="log">尚未執行床邊操作。</div>
   </aside>
-
-  <!-- 丟案 Modal -->
-  <div class="modal-bg" id="case-modal">
-    <div class="modal">
-      <h3 style="margin-top:0;">📋 跨科老師丟案</h3>
-      <div id="case-options"></div>
-      <div style="text-align:right;margin-top:12px;"><button class="secondary" onclick="closeModals()">關閉</button></div>
-    </div>
-  </div>
-
-  <!-- 抽考 Modal -->
-  <div class="modal-bg" id="quiz-modal">
-    <div class="modal">
-      <h3 style="margin-top:0;">🎤 依實際操作紀錄抽考</h3>
-      <div id="quiz-body" style="font-size:13.5px;line-height:1.6;"></div>
-      <form class="row" style="margin-top:10px;" onsubmit="answerQuiz(event)">
-        <input id="quiz-input" placeholder="回答你的臨床推理..." style="flex:1;border:1px solid #c5d9ea;border-radius:8px;padding:7px 10px;" />
-        <button class="ok" type="submit">提交</button>
-      </form>
-      <div style="text-align:right;margin-top:12px;"><button class="secondary" onclick="closeModals()">關閉</button></div>
-    </div>
-  </div>
 
   <script type="importmap">
     { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js" } }
@@ -224,325 +203,60 @@
   <script type="module">
     import * as THREE from "three";
 
-    const MODULES = {
-      ROM: "擺位、軸心對齊、AROM/PROM 與代償判讀。",
-      MMT: "固定、阻力方向與 0–5 級分級。",
-      "Special Tests": "敏感度/特異度與陽性徵象鑑別。",
-      Neurological: "肌節、皮節、反射、張力與平衡。",
-      Functional: "轉位、步態與安全分級。"
+    const FLOORS = {
+      ortho: { code: "Case 01", patient: "45 歲男性", cc: "右肩疼痛", task: "電療貼片＋Shoulder Flexion", rom: "ROM / 轉位評估", teacher: "骨科臨床老師", msg: "3F 08 床術後第二天，貼電療要避開傷口，轉位先看引流管。", floorColor: 0xd5dce2, suction: false },
+      neuro: { code: "Case 02", patient: "68 歲女性（氣切/昏迷）", cc: "右側偏癱、張力偏高", task: "PROM＋站立床耐受度", rom: "留意 SpO2 與抽痰中斷", teacher: "神經臨床老師", msg: "5F 12 床氣切昏迷，做到一半血氧掉要停，看護抽痰請讓位。", floorColor: 0xcfd6e3, suction: true },
+      icu:   { code: "Case 03", patient: "59 歲男性（剛拔管）", cc: "姿態性低血壓風險", task: "床邊坐起／站立床漸進", rom: "監測 HR / SpO2", teacher: "心肺重症老師", msg: "8F 03 床剛拔管，站立床角度別一次拉太陡。", floorColor: 0xdecfd3, suction: false },
+      peds:  { code: "Case 04", patient: "5 歲男童（早療）", cc: "動態平衡不足", task: "丟沙包＋適齡評估", rom: "兼顧家長衛教", teacher: "小兒臨床老師", msg: "2F 兒童治療室，挑合適工具並觀察注意力。", floorColor: 0xcfded4, suction: false }
     };
-    window.openModule = (k) => {
-      const el = document.getElementById("detail");
-      el.style.display = "block";
-      el.innerHTML = `<h3 style="margin-top:0;">${k}</h3><p>${MODULES[k]}</p><button class="secondary" onclick="this.parentElement.style.display='none'">關閉</button>`;
-    };
-
-    const FLOORS = [
-      { id: "ortho", label: "3F 骨科", color: 0xe6eff7, teacher: "王老師（骨科）", cue: "3F 08 床術後第二天，貼電療要避開傷口、轉位看承重。" },
-      { id: "neuro", label: "5F 腦中風/氣切", color: 0xeae8f7, teacher: "陳老師（神經）", cue: "5F 12 床氣切昏迷，PROM 注意血氧與抽痰中斷。" },
-      { id: "icu", label: "8F ICU", color: 0xf6e7e7, teacher: "林老師（心肺/ICU）", cue: "8F 03 床剛拔管，站立床角度別一次拉太陡。" },
-      { id: "peds", label: "2F 小兒", color: 0xe6f4ea, teacher: "周老師（小兒）", cue: "2F 早療室，挑適齡工具與丟沙包練平衡。" }
-    ];
-
-    const ZONES = ["右肩前側", "斜方肌上緣", "傷口旁禁區", "股四頭肌", "肩胛保護區", "氣切管路旁"];
 
     const state = {
+      started: false,
+      firstPerson: false,
       floor: "ortho",
       hygiene: "none",
       dirtyGloves: false,
-      zone: ZONES[0],
       tilt: 0,
       spo2: 98,
-      hr: 78,
-      pain: 5,
-      suction: false,
-      trust: 75,
       warn: 0,
-      peerWarned: false,
-      logs: [],
-      chat: ["系統：靠近 3D 床位、站立床或老師按 E 開啟床邊工作台。"],
-      activeTarget: "08 床 / 電療台"
+      suction: false,
+      logs: []
     };
 
-    // Three.js 場景
-    const canvas = document.getElementById("three-canvas");
+    const canvas = document.getElementById("scene");
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x13263a);
-    const camera = new THREE.PerspectiveCamera(50, 2, 0.1, 100);
-    camera.position.set(0, 9.5, 12);
+    scene.background = new THREE.Color(0xb8cde0);
+    const camera = new THREE.PerspectiveCamera(55, 16/9, 0.1, 120);
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x334e68, 1.1));
-    const dir = new THREE.DirectionalLight(0xffffff, 1.0);
-    dir.position.set(8, 14, 10);
-    scene.add(dir);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x52657a, 1.15));
+    const sun = new THREE.DirectionalLight(0xfff6e5, 1.1);
+    sun.position.set(8, 14, 10);
+    scene.add(sun);
 
-    const floorMesh = new THREE.Mesh(new THREE.BoxGeometry(16, 0.3, 11), new THREE.MeshStandardMaterial({ color: 0xe6eff7 }));
-    floorMesh.position.y = -0.15;
+    // 室內空間
+    const floorMesh = new THREE.Mesh(new THREE.BoxGeometry(24, 0.4, 18), new THREE.MeshStandardMaterial({ color: 0xd5dce2 }));
+    floorMesh.position.y = -0.2;
     scene.add(floorMesh);
 
-    const grid = new THREE.GridHelper(16, 16, 0x94a3b8, 0xcbd5e1);
-    grid.position.y = 0.02;
-    scene.add(grid);
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0xc7cfd6 });
+    const backWall = new THREE.Mesh(new THREE.BoxGeometry(24, 6, 0.5), wallMat);
+    backWall.position.set(0, 3, -9);
+    scene.add(backWall);
 
-    // 玩家（實習生）
-    const player = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 1.6, 16), new THREE.MeshStandardMaterial({ color: 0x176b9b }));
-    player.position.set(-4.5, 0.8, 2);
-    scene.add(player);
-
-    // 病床 + 可傾斜站立床
+    // 病床＋患者
     const bedGroup = new THREE.Group();
-    const bed = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.45, 4.2), new THREE.MeshStandardMaterial({ color: 0xf8fafc }));
-    bed.position.y = 0.7;
-    const patientMesh = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.5, 3.2), new THREE.MeshStandardMaterial({ color: 0x38bdf8 }));
-    patientMesh.position.y = 1.15;
-    bedGroup.add(bed, patientMesh);
-    bedGroup.position.set(0, 0, -1);
+    const bed = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.6, 4.6), new THREE.MeshStandardMaterial({ color: 0x3b82a6 }));
+    bed.position.y = 0.8;
+    const torso = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.55, 2.8), new THREE.MeshStandardMaterial({ color: 0x93c5fd }));
+    torso.position.y = 1.35;
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 16), new THREE.MeshStandardMaterial({ color: 0xf1c7a5 }));
+    head.position.set(0, 1.45, -1.65);
+    bedGroup.add(bed, torso, head);
+    bedGroup.position.set(0, 0, -2.5);
     scene.add(bedGroup);
 
-    const tiltBoard = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.25, 3.6), new THREE.MeshStandardMaterial({ color: 0x0f766e }));
-    tiltBoard.position.set(4.5, 1.2, -1);
-    scene.add(tiltBoard);
-
-    const teacherMesh = new THREE.Mesh(new THREE.ConeGeometry(0.6, 1.7, 12), new THREE.MeshStandardMaterial({ color: 0xf59e0b }));
-    teacherMesh.position.set(5.2, 0.85, 3.2);
-    scene.add(teacherMesh);
-
-    const nurseMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 1.5, 12), new THREE.MeshStandardMaterial({ color: 0xec4899 }));
-    nurseMesh.position.set(2.4, 0.75, -1.5);
-    nurseMesh.visible = false;
-    scene.add(nurseMesh);
-
-    const raycaster = new THREE.Raycaster();
-    const pointer = new THREE.Vector2();
-    const interactables = [bedGroup, tiltBoard, teacherMesh, nurseMesh];
-
-    canvas.addEventListener("pointerdown", (e) => {
-      const rect = canvas.getBoundingClientRect();
-      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-      raycaster.setFromCamera(pointer, camera);
-      const hit = raycaster.intersectObjects(interactables, true)[0];
-      if (hit) {
-        state.activeTarget = hit.object === teacherMesh ? "指導老師" : hit.object === nurseMesh ? "抽痰護理師" : "床邊/站立床";
-        pushLog(`點選 3D 物件：${state.activeTarget}`);
-        window.toggleDrawer(true);
-      }
-    });
-
-    // 簡易 orbit 拖曳
-    let dragging = false, prevX = 0, yaw = 0.25;
-    canvas.addEventListener("mousedown", (e) => { if (e.button === 2 || e.shiftKey) { dragging = true; prevX = e.clientX; } });
-    canvas.addEventListener("contextmenu", e => e.preventDefault());
-    window.addEventListener("mouseup", () => dragging = false);
-    window.addEventListener("mousemove", (e) => {
-      if (!dragging) return;
-      yaw += (e.clientX - prevX) * 0.008;
-      prevX = e.clientX;
-    });
-    canvas.addEventListener("wheel", (e) => {
-      camera.position.y = Math.max(5, Math.min(18, camera.position.y + e.deltaY * 0.008));
-    }, { passive: true });
-
-    const keys = {};
-    window.addEventListener("keydown", e => {
-      if (document.getElementById("sandbox-3d").style.display !== "block") return;
-      if (["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) return;
-      const k = e.key.toLowerCase();
-      keys[k] = true;
-      if (k === "e") window.toggleDrawer(true);
-    });
-    window.addEventListener("keyup", e => keys[e.key.toLowerCase()] = false);
-
-    function pushLog(msg) {
-      state.logs.unshift(msg);
-      document.getElementById("ticker").textContent = state.logs.slice(0, 2).join(" ｜ ");
-    }
-
-    function renderHUD() {
-      const fl = FLOORS.find(f => f.id === state.floor);
-      document.getElementById("p-floor").textContent = fl.label;
-      document.getElementById("p-hygiene").textContent = state.hygiene === "glove"
-        ? (state.dirtyGloves ? "手套：已污染需換" : "手套：已穿戴")
-        : state.hygiene === "clean" ? "手部：已乾洗手" : "手部：未清潔";
-      document.getElementById("p-trust").textContent = `信任/評分：${state.trust}`;
-      const wEl = document.getElementById("p-warn");
-      wEl.textContent = `同梯退站警戒：${state.warn}/100`;
-      wEl.className = "pill" + (state.warn >= 60 ? " alert" : "");
-      const alarm = state.spo2 < 90 || state.hr > 125;
-      const aEl = document.getElementById("p-alarm");
-      aEl.textContent = alarm ? "監測：SpO2 警報！" : (state.suction ? "監測：抽痰中斷" : "監測：正常");
-      aEl.className = "pill" + (alarm ? " alert" : "");
-
-      document.getElementById("m-vitals").textContent = `SpO2 ${state.spo2}% · HR ${state.hr} · Pain ${state.pain}/10`;
-      document.getElementById("m-tilt").textContent = `站立床角度：${state.tilt}° · 抽痰：${state.suction ? "進行中" : "無"}`;
-      document.getElementById("case-cue").textContent = `交班：${fl.cue}`;
-      nurseMesh.visible = state.suction;
-      tiltBoard.rotation.x = -THREE.MathUtils.degToRad(state.tilt * 0.75);
-    }
-
-    function renderZones() {
-      const map = document.getElementById("zone-map");
-      map.innerHTML = "";
-      ZONES.forEach(z => {
-        const b = document.createElement("button");
-        b.className = "zone-btn" + (state.zone === z ? " active" : "");
-        b.textContent = z;
-        b.onclick = () => { state.zone = z; renderZones(); pushLog(`選定部位：${z}`); };
-        map.appendChild(b);
-      });
-    }
-
-    function renderFloorTabs() {
-      const box = document.getElementById("floor-tabs");
-      box.innerHTML = "";
-      FLOORS.forEach(f => {
-        const b = document.createElement("button");
-        b.className = "secondary" + (state.floor === f.id ? " active" : "");
-        b.textContent = f.label;
-        b.onclick = () => {
-          if (state.hygiene === "glove") state.dirtyGloves = true;
-          state.floor = f.id;
-          floorMesh.material.color.setHex(f.color);
-          state.suction = f.id === "neuro";
-          pushLog(`切換至 ${f.label}${state.dirtyGloves ? "（跨樓層未換手套，污染上升）" : ""}`);
-          renderFloorTabs();
-          renderHUD();
-        };
-        box.appendChild(b);
-      });
-    }
-
-    window.enter3D = () => {
-      document.getElementById("home-view").style.display = "none";
-      document.getElementById("sandbox-3d").style.display = "block";
-      renderFloorTabs(); renderZones(); renderHUD(); resize();
-    };
-    window.exit3D = () => {
-      window.toggleDrawer(false);
-      document.getElementById("sandbox-3d").style.display = "none";
-      document.getElementById("home-view").style.display = "block";
-    };
-    window.toggleDrawer = (open) => document.getElementById("drawer").classList.toggle("open", open);
-    window.closeModals = () => document.querySelectorAll(".modal-bg").forEach(m => m.classList.remove("open"));
-
-    function appendChat(who, text) {
-      state.chat.push(`${who}：${text}`);
-      const el = document.getElementById("d-chat");
-      el.textContent = state.chat.slice(-12).join("\n");
-      el.scrollTop = el.scrollHeight;
-    }
-
-    window.setHygiene = (m) => {
-      if (m === "clean") { state.hygiene = "clean"; state.dirtyGloves = false; pushLog("乾洗手完成。"); }
-      if (m === "glove") { state.hygiene = "glove"; state.dirtyGloves = false; pushLog("戴上檢查手套。"); }
-      if (m === "change") { state.hygiene = "glove"; state.dirtyGloves = false; state.trust = Math.min(100, state.trust + 3); pushLog("跨床更換新手套（+3）。"); }
-      if (m === "off") { state.hygiene = "none"; state.dirtyGloves = false; pushLog("脫下手套。"); }
-      renderHUD();
-    };
-
-    window.applyPad = () => {
-      if (state.zone.includes("禁區")) { state.trust -= 10; pushLog("電療貼片貼到傷口禁區，扣 10 分！"); }
-      else if (state.hygiene !== "glove") { state.trust -= 5; pushLog("未戴手套就貼電極片，扣 5 分。"); }
-      else { state.trust = Math.min(100, state.trust + 3); pushLog(`於「${state.zone}」完成貼片與參數設定。`); }
-      renderHUD();
-    };
-
-    window.checkTransfer = () => {
-      state.logs.push("transfer_check");
-      pushLog("已確認轉位帶、引流管與承重醫囑。");
-    };
-
-    window.onTilt = (val) => {
-      state.tilt = Number(val);
-      document.getElementById("tilt-label").textContent = `${val}°`;
-      if (state.tilt >= 50) { state.spo2 = Math.max(85, state.spo2 - 3); state.hr = Math.min(142, state.hr + 8); pushLog(`站立床拉至 ${val}°！監測出現波動。`); }
-      renderHUD();
-    };
-
-    window.doProm = (mode) => {
-      state.logs.push(`prom_${mode}`);
-      if (state.suction) { state.trust -= 6; appendChat("護理師", "還在抽痰，先退開！"); pushLog("抽痰中硬做 PROM，扣 6 分。"); renderHUD(); return; }
-      if (mode === "force") { state.pain = Math.min(10, state.pain + 3); state.spo2 = Math.max(83, state.spo2 - 6); state.trust -= 10; pushLog("硬拉 PROM！SpO2 警報響起！"); }
-      else { if (state.floor === "neuro") state.spo2 = Math.max(86, state.spo2 - 3); pushLog("執行溫和 PROM，留意血氧變化。"); }
-      renderHUD();
-    };
-
-    window.doSandbag = () => { state.logs.push("sandbag"); state.hr = Math.min(132, state.hr + 5); pushLog("丟沙包平衡訓練，觀察重心與患側代償。"); renderHUD(); };
-    window.pauseForCare = () => { state.suction = false; state.spo2 = Math.min(99, state.spo2 + 4); state.hr = Math.max(72, state.hr - 6); state.trust = Math.min(100, state.trust + 4); pushLog("暫停並讓位抽痰，血氧回穩。"); renderHUD(); };
-
-    window.sendLine = (e) => {
-      e.preventDefault();
-      const inp = document.getElementById("d-input");
-      if (!inp.value.trim()) return;
-      appendChat("你", inp.value.trim());
-      if (state.floor === "ortho" && !state.peerWarned) {
-        state.peerWarned = true; state.warn = 55;
-        appendChat("同梯阿明", "這床也太難搞了吧……（老師當場叫阿明單獨談退實習，不連坐）");
-      }
-      inp.value = "";
-      renderHUD();
-    };
-
-    window.openCasePicker = () => {
-      const box = document.getElementById("case-options");
-      box.innerHTML = "";
-      FLOORS.forEach(f => {
-        const d = document.createElement("div");
-        d.style.cssText = "border:1px solid #d5e2ee;border-radius:10px;padding:10px;margin-bottom:8px;";
-        d.innerHTML = `<strong>${f.teacher}</strong><p style="margin:4px 0;font-size:13px;">${f.cue}</p><button onclick="pickFloor('${f.id}')">接案前往</button>`;
-        box.appendChild(d);
-      });
-      document.getElementById("case-modal").classList.add("open");
-    };
-    window.pickFloor = (id) => { state.floor = id; floorMesh.material.color.setHex(FLOORS.find(f=>f.id===id).color); window.closeModals(); renderFloorTabs(); renderHUD(); };
-
-    window.openQuiz = () => {
-      const qs = [];
-      if (state.dirtyGloves) qs.push("跨樓層手套沒換就繼續碰病人，感染控制怎麼補救？");
-      if (state.tilt >= 50) qs.push("站立床拉到高角度時，你怎麼監測姿勢性低血壓？");
-      if (!qs.length) qs.push("你目前操作紀錄完整，請說明下一步出院/轉床目標與禁忌。");
-      document.getElementById("quiz-body").innerHTML = `<div>紀錄：${state.logs.slice(-6).join(" → ") || "尚無"}</div><hr>${qs.map(q=>`• ${q}`).join("<br>")}`;
-      document.getElementById("quiz-modal").classList.add("open");
-    };
-    window.answerQuiz = (e) => {
-      e.preventDefault();
-      const v = document.getElementById("quiz-input").value.trim();
-      if (!v) return;
-      state.trust = Math.max(0, Math.min(100, state.trust + (/血壓|SpO2|手套|禁忌|抽痰|暫停/i.test(v) ? 6 : -4)));
-      document.getElementById("quiz-input").value = "";
-      window.closeModals();
-      pushLog(`抽考答辯：${v}`);
-      renderHUD();
-    };
-
-    function resize() {
-      const wrap = canvas.parentElement;
-      if (!wrap) return;
-      renderer.setSize(wrap.clientWidth, wrap.clientHeight, false);
-      camera.aspect = wrap.clientWidth / wrap.clientHeight;
-      camera.updateProjectionMatrix();
-    }
-    window.addEventListener("resize", resize);
-
-    function animate() {
-      if (document.getElementById("sandbox-3d").style.display === "block") {
-        const sp = 0.14;
-        if (keys["w"] || keys["arrowup"]) player.position.z -= sp;
-        if (keys["s"] || keys["arrowdown"]) player.position.z += sp;
-        if (keys["a"] || keys["arrowleft"]) player.position.x -= sp;
-        if (keys["d"] || keys["arrowright"]) player.position.x += sp;
-        player.position.x = THREE.MathUtils.clamp(player.position.x, -7.2, 7.2);
-        player.position.z = THREE.MathUtils.clamp(player.position.z, -4.8, 4.8);
-        camera.position.x = Math.sin(yaw) * 12;
-        camera.position.z = Math.cos(yaw) * 12;
-        camera.lookAt(0, 0.5, 0);
-        renderer.render(scene, camera);
-      }
-      requestAnimationFrame(animate);
-    }
-    renderHUD();
-    animate();
-  </script>
-</body>
-</html>
+    // 站立床（可傾斜）
+    const tiltGroup = new THREE.Group();
+    tiltGroup.position.set(
