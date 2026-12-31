@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROM | PT Clinical Assessment Lab</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, "Noto Sans TC", sans-serif;
+  background: #f3f6fb;
+  color: #24344d;
+  line-height: 1.8;
+}
+
+header {
+  background: #142b4a;
+  color: white;
+  padding: 25px 8%;
+}
+
+header a {
+  color: #b9d9ff;
+  text-decoration: none;
+}
+
+main {
+  max-width: 950px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+.hero, .section {
+  background: white;
+  padding: 28px;
+  margin-bottom: 22px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px #18304a12;
+}
+
+h1, h2 {
+  color: #174b7a;
+}
+
+.tag {
+  color: #2879b9;
+  font-weight: bold;
+}
+
+.quiz button {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 13px;
+  border: 1px solid #cbd8e8;
+  border-radius: 9px;
+  background: #f7faff;
+  text-align: left;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.quiz button:hover {
+  background: #e5f1ff;
+}
+
+#result {
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #68788d;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html">← 返回首頁</a>
+  <h1 style="color:white;">ROM 關節活動度評估</h1>
+  <p>Range of Motion Assessment</p>
+</header>
+
+<main>
+
+<section class="hero">
+  <span class="tag">LESSON 01</span>
+  <h2>認識關節活動度 ROM</h2>
+  <p>
+    ROM（Range of Motion）是指關節在可允許的範圍內
+    進行活動的能力，通常使用角度（°）記錄。
+  </p>
+  <p>
+    物理治療師會透過 ROM 評估了解關節活動限制、
+    疼痛反應及治療前後的變化。
+  </p>
+</section>
+
+<section class="section">
+  <h2>一、ROM 的三種類型</h2>
+
+  <h3>1. AROM — Active Range of Motion</h3>
+  <p>主動關節活動度：由個案自行收縮肌肉，完成關節動作。</p>
+
+  <h3>2. PROM — Passive Range of Motion</h3>
+  <p>被動關節活動度：由治療師或外力帶動關節，個案不主動出力。</p>
+
+  <h3>3. AAROM — Active-Assisted Range of Motion</h3>
+  <p>主動輔助關節活動度：個案主動參與，但需要治療師或器具協助。</p>
+</section>
+
+<section class="section">
+  <h2>二、ROM 評估工具</h2>
+  <ul>
+    <li>Universal Goniometer：通用量角器</li>
+    <li>Digital Goniometer：電子量角器</li>
+    <li>Inclinometer：傾角儀</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>三、量角器的基本構造</h2>
+  <ul>
+    <li>Axis：軸心，對準關節活動中心。</li>
+    <li>Stationary Arm：固定臂，對齊近端肢段的參考方向。</li>
+    <li>Moving Arm：移動臂，對齊遠端肢段的參考方向。</li>
+  </ul>
+  <p>測量時須注意姿勢、固定方式及代償動作。</p>
+</section>
+
+<section class="section">
+  <h2>四、臨床評估注意事項</h2>
+  <ul>
+    <li>先向個案說明評估目的及操作方式。</li>
+    <li>確認個案姿勢與關節起始位置。</li>
+    <li>觀察是否出現疼痛或異常代償。</li>
+    <li>依標準化測量方式記錄角度。</li>
+    <li>必要時比較左右側及治療前後的變化。</li>
+  </ul>
+</section>
+
+<section class="section quiz">
+  <h2>五、ROM 互動小測驗</h2>
+  <p><strong>題目 1：</strong>由個案自行收縮肌肉完成關節活動，稱為哪一種 ROM？</p>
+
+  <button onclick="checkAnswer(0)">A. PROM</button>
+  <button onclick="checkAnswer(1)">B. AROM</button>
+  <button onclick="checkAnswer(2)">C. AAROM</button>
+
+  <p id="result"></p>
+</section>
+
+</main>
+
+<footer>
+  PT Clinical Assessment Lab © 2026
+</footer>
+
+<script>
+function checkAnswer(answer) {
+  const result = document.getElementById("result");
+
+  if (answer === 1) {
+    result.textContent = "答對了！AROM 是個案主動完成的關節活動。";
+    result.style.color = "green";
+  } else {
+    result.textContent = "再想想看！題目中的關鍵是「個案自行收縮肌肉」。";
+    result.style.color = "red";
+  }
+}
+</script>
+
+</body>
+</html>
