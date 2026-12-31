@@ -305,6 +305,65 @@ footer {
   <br>Educational use only
 </footer>
 
+const correctAnswers = {
+  1: "B",
+  2: "C",
+  3: "A",
+  4: "A",
+  5: "B"
+};
+
+const explanations = {
+  1: "肩關節屈曲測量時，軸心通常設於肱骨大結節附近。",
+  2: "外展是手臂向身體側方抬高。",
+  3: "常見測量姿勢為肩外展90°、肘屈曲90°，但須依測量規範調整。",
+  4: "肩胛骨代償可能影響關節活動度測量結果。",
+  5: "AROM由個案主動活動，PROM則由治療師或外力帶動。"
+};
+
+const userAnswers = {};
+
+function answer(question, choice) {
+  userAnswers[question] = choice;
+
+  const result = document.getElementById("q" + question);
+
+  if (choice === correctAnswers[question]) {
+    result.innerHTML =
+      "✓ 正確！" + explanations[question];
+    result.style.color = "green";
+  } else {
+    result.innerHTML =
+      "✗ 再想想看！" + explanations[question];
+    result.style.color = "#c0392b";
+  }
+
+  updateScore();
+}
+
+function updateScore() {
+  let score = 0;
+
+  for (let i = 1; i <= 5; i++) {
+    if (userAnswers[i] === correctAnswers[i]) {
+      score++;
+    }
+  }
+
+  document.getElementById("score").innerText =
+    "目前答對：" + score + " / 5 題";
+}
+
+function resetQuiz() {
+  for (let i = 1; i <= 5; i++) {
+    delete userAnswers[i];
+    document.getElementById("q" + i).innerHTML = "";
+  }
+
+  document.getElementById("score").innerText =
+    "目前答對：0 / 5 題";
+}
+
 <script>
 function toggle(id) {
   const element = document.getElementById(id);
