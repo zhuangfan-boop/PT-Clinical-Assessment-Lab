@@ -5,8 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shoulder ROM | PT Clinical Assessment Lab</title>
+
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   font-family: Arial, "Noto Sans TC", sans-serif;
@@ -14,15 +16,23 @@ body {
   color: #263b4d;
   line-height: 1.7;
 }
+
 header {
   background: #102a43;
   color: white;
   padding: 28px max(6%, calc((100% - 1100px)/2));
 }
+
 header a { color: #b9d4e8; text-decoration: none; }
 header h1 { margin: 18px 0 4px; font-size: 30px; }
 header p { margin: 0; color: #c6d8e5; }
-main { max-width: 1100px; margin: 28px auto; padding: 0 20px; }
+
+main {
+  max-width: 1100px;
+  margin: 28px auto;
+  padding: 0 20px;
+}
+
 .card {
   background: white;
   border-radius: 14px;
@@ -30,14 +40,18 @@ main { max-width: 1100px; margin: 28px auto; padding: 0 20px; }
   margin-bottom: 20px;
   box-shadow: 0 3px 14px #19324a0d;
 }
+
 h2 { color: #174a70; margin-top: 0; }
 h3 { color: #176b9b; margin-bottom: 6px; }
+
 .small { color: #6b7f90; font-size: 13px; }
+
 .menu {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 10px;
 }
+
 .menu button {
   padding: 14px 10px;
   border: 1px solid #d5e1e9;
@@ -47,11 +61,13 @@ h3 { color: #176b9b; margin-bottom: 6px; }
   font-weight: bold;
   cursor: pointer;
 }
+
 .menu button.active, .menu button:hover {
   color: white;
   background: #176b9b;
   border-color: #176b9b;
 }
+
 .angle {
   display: inline-block;
   background: #e8f4fb;
@@ -61,18 +77,26 @@ h3 { color: #176b9b; margin-bottom: 6px; }
   font-weight: bold;
   margin: 8px 0 14px;
 }
+
 .detail-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 13px;
 }
+
 .detail {
   background: #f7fafc;
   border: 1px solid #e4edf3;
   padding: 14px;
   border-radius: 9px;
 }
-.detail strong { color: #174a70; display: block; margin-bottom: 5px; }
+
+.detail strong {
+  color: #174a70;
+  display: block;
+  margin-bottom: 5px;
+}
+
 .note {
   background: #edf6fb;
   border-left: 4px solid #2582b5;
@@ -80,6 +104,7 @@ h3 { color: #176b9b; margin-bottom: 6px; }
   border-radius: 6px;
   margin-top: 16px;
 }
+
 .warning {
   background: #fff8e9;
   border-left: 4px solid #d49a32;
@@ -87,12 +112,71 @@ h3 { color: #176b9b; margin-bottom: 6px; }
   border-radius: 6px;
   margin-top: 16px;
 }
+
+/* Interactive ROM simulator */
+.simulator {
+  background: #f3f8fc;
+  border: 1px solid #dce9f2;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 22px;
+}
+
+.simulator h3 { margin-top: 0; }
+
+.simulator-visual {
+  background: white;
+  border-radius: 12px;
+  padding: 10px;
+  margin: 15px 0;
+}
+
+.simulator svg {
+  width: 100%;
+  max-width: 480px;
+  display: block;
+  margin: auto;
+}
+
+.simulator input[type="range"] {
+  width: 100%;
+  accent-color: #176b9b;
+  cursor: pointer;
+}
+
+.current-angle {
+  font-size: 32px;
+  font-weight: bold;
+  color: #176b9b;
+  text-align: center;
+}
+
+.simulator button {
+  background: #176b9b;
+  color: white;
+  border: 0;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.simulator button:hover { background: #104f75; }
+
+.simulator-labels {
+  display: flex;
+  justify-content: space-between;
+  color: #6b7f90;
+  font-size: 13px;
+}
+
 footer {
   text-align: center;
   color: #758696;
   padding: 25px;
   font-size: 13px;
 }
+
 @media(max-width:650px) {
   header { padding: 22px 20px; }
   header h1 { font-size: 24px; }
@@ -101,6 +185,7 @@ footer {
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -110,69 +195,185 @@ footer {
 </header>
 
 <main>
-  <section class="card">
-    <h2>Shoulder Assessment｜肩關節評估</h2>
-    <p>肩關節活動度評估可觀察上肢在不同方向的活動範圍。測量時應注意個案姿勢、肩胛骨及軀幹代償，並盡可能使用一致的測量姿勢。</p>
-    <p class="small">請選擇下方動作，查看測量步驟與量角器放置方式。</p>
-  </section>
 
-  <section class="card">
-    <h2>Movement Selection｜選擇動作</h2>
-    <div class="menu" id="movementMenu"></div>
-  </section>
+<section class="card">
+  <h2>Shoulder Assessment｜肩關節評估</h2>
+  <p>
+    肩關節活動度評估可觀察上肢在不同方向的活動範圍。
+    測量時應注意個案姿勢、肩胛骨及軀幹代償，
+    並盡可能使用一致的測量姿勢。
+  </p>
+  <p class="small">
+    請選擇下方動作，查看測量步驟與量角器放置方式。
+  </p>
+</section>
 
-  <section class="card">
-    <h2 id="movementTitle">Flexion｜屈曲</h2>
-    <p id="movementDescription"></p>
-    <div class="angle" id="movementAngle"></div>
+<section class="card">
+  <h2>Movement Selection｜選擇動作</h2>
+  <div class="menu" id="movementMenu"></div>
+</section>
 
-    <div class="detail-grid">
-      <div class="detail">
-        <strong>1. Patient Position｜個案姿勢</strong>
-        <span id="position"></span>
-      </div>
-      <div class="detail">
-        <strong>2. Stabilization｜固定方式</strong>
-        <span id="stabilization"></span>
-      </div>
-      <div class="detail">
-        <strong>3. Axis｜量角器軸心</strong>
-        <span id="axis"></span>
-      </div>
-      <div class="detail">
-        <strong>4. Stationary Arm｜固定臂</strong>
-        <span id="stationary"></span>
-      </div>
-      <div class="detail">
-        <strong>5. Moving Arm｜移動臂</strong>
-        <span id="moving"></span>
-      </div>
-      <div class="detail">
-        <strong>6. Measurement｜測量方式</strong>
-        <span id="measurement"></span>
-      </div>
+<section class="card">
+  <h2 id="movementTitle">Flexion｜屈曲</h2>
+  <p id="movementDescription"></p>
+  <div class="angle" id="movementAngle"></div>
+
+  <div class="detail-grid">
+    <div class="detail">
+      <strong>1. Patient Position｜個案姿勢</strong>
+      <span id="position"></span>
     </div>
+    <div class="detail">
+      <strong>2. Stabilization｜固定方式</strong>
+      <span id="stabilization"></span>
+    </div>
+    <div class="detail">
+      <strong>3. Axis｜量角器軸心</strong>
+      <span id="axis"></span>
+    </div>
+    <div class="detail">
+      <strong>4. Stationary Arm｜固定臂</strong>
+      <span id="stationary"></span>
+    </div>
+    <div class="detail">
+      <strong>5. Moving Arm｜移動臂</strong>
+      <span id="moving"></span>
+    </div>
+    <div class="detail">
+      <strong>6. Measurement｜測量方式</strong>
+      <span id="measurement"></span>
+    </div>
+  </div>
+
+  <!-- Interactive simulator -->
+  <section class="simulator" id="flexionSimulator">
+    <h3>Interactive ROM Simulator｜互動式角度模擬</h3>
+    <p>
+      拖曳滑桿，觀察肩屈曲角度改變時手臂示意位置。
+    </p>
+
+    <div class="current-angle">
+      <span id="flexionAngle">0</span>°
+    </div>
+
+    <div class="simulator-visual">
+      <svg viewBox="0 0 360 280" role="img"
+           aria-label="肩屈曲角度示意圖">
+
+        <!-- Torso -->
+        <path d="M130 65 Q105 115 125 230"
+          fill="none"
+          stroke="#8ba5b8"
+          stroke-width="32"
+          stroke-linecap="round"/>
+
+        <path d="M130 65 Q105 115 125 230"
+          fill="none"
+          stroke="#c7d7e2"
+          stroke-width="24"
+          stroke-linecap="round"/>
+
+        <!-- Shoulder joint -->
+        <circle cx="145" cy="100" r="13"
+          fill="#176b9b"
+          stroke="#ffffff"
+          stroke-width="3"/>
+
+        <!-- Arm rotates around shoulder -->
+        <g id="flexionArm">
+          <line x1="145" y1="100" x2="145" y2="210"
+            stroke="#e0a66d"
+            stroke-width="23"
+            stroke-linecap="round"/>
+
+          <circle cx="145" cy="210" r="9"
+            fill="#bd8051"/>
+
+          <path d="M145 210 Q150 218 160 216"
+            fill="none"
+            stroke="#bd8051"
+            stroke-width="8"
+            stroke-linecap="round"/>
+        </g>
+
+        <text x="170" y="93" font-size="12" fill="#176b9b">
+          Shoulder
+        </text>
+
+        <text x="170" y="110" font-size="12" fill="#176b9b">
+          Joint
+        </text>
+
+        <text x="15" y="255" font-size="11" fill="#526b7d">
+          示意圖｜非實際人體解剖比例
+        </text>
+      </svg>
+    </div>
+
+    <label for="flexionSlider">
+      **Shoulder Flexion Angle｜肩屈曲角度**
+    </label>
+
+    <input
+      type="range"
+      id="flexionSlider"
+      min="0"
+      max="180"
+      step="1"
+      value="0"
+    />
+
+    <div class="simulator-labels">
+      <span>0°</span>
+      <span>90°</span>
+      <span>180°</span>
+    </div>
+
+    <p style="text-align:center">
+      <button type="button" id="resetFlexion">
+        Reset｜重新設定
+      </button>
+    </p>
 
     <div class="note">
-      <strong>Clinical Tips｜臨床注意事項</strong>
-      <p id="clinicalTips"></p>
+      <strong>Goniometer Position｜量角器定位重點</strong>
+      <p>
+        Axis：肱骨大結節外側附近。
+      </p>
+      <p>
+        Stationary Arm：平行軀幹中腋線。
+      </p>
+      <p>
+        Moving Arm：沿肱骨外側中線，朝向肱骨外上髁。
+      </p>
     </div>
 
-    <div class="warning">
-      <strong>Common Errors｜常見錯誤</strong>
-      <p id="errors"></p>
-    </div>
+    <p class="small">
+      注意：這是簡化的角度教學示意，不代表真實人體關節運動或量角器實際位置。
+    </p>
   </section>
 
-  <section class="card">
-    <h2>Assessment Reminder｜評估提醒</h2>
-    <ul>
-      <li>測量前向個案解釋操作方式，並取得同意。</li>
-      <li>觀察疼痛、代償動作及活動末端感覺。</li>
-      <li>左右側應使用相同姿勢與測量方式比較。</li>
-      <li>記錄 AROM 與 PROM，並註明疼痛或其他異常發現。</li>
-    </ul>
-  </section>
+  <div class="note">
+    <strong>Clinical Tips｜臨床注意事項</strong>
+    <p id="clinicalTips"></p>
+  </div>
+
+  <div class="warning">
+    <strong>Common Errors｜常見錯誤</strong>
+    <p id="errors"></p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Assessment Reminder｜評估提醒</h2>
+  <ul>
+    <li>測量前向個案解釋操作方式，並取得同意。</li>
+    <li>觀察疼痛、代償動作及活動末端感覺。</li>
+    <li>左右側應使用相同姿勢與測量方式比較。</li>
+    <li>記錄 AROM 與 PROM，並註明疼痛或其他異常發現。</li>
+  </ul>
+</section>
+
 </main>
 
 <footer>
@@ -265,6 +466,7 @@ const menu = document.getElementById("movementMenu");
 
 function showMovement(index) {
   const m = movements[index];
+
   document.getElementById("movementTitle").textContent = m.name;
   document.getElementById("movementDescription").textContent = m.description;
   document.getElementById("movementAngle").textContent = m.angle;
@@ -280,16 +482,51 @@ function showMovement(index) {
   document.querySelectorAll(".menu button").forEach((button, i) => {
     button.classList.toggle("active", i === index);
   });
+
+  // Simulator is currently designed for shoulder flexion.
+  document.getElementById("flexionSimulator").hidden = index !== 0;
 }
 
 movements.forEach((movement, index) => {
   const button = document.createElement("button");
+  button.type = "button";
   button.textContent = movement.name;
   button.onclick = () => showMovement(index);
   menu.appendChild(button);
 });
 
+function updateFlexion(value) {
+  const angle = Number(value);
+
+  document.getElementById("flexionAngle").textContent = angle;
+
+  document.getElementById("flexionArm").setAttribute(
+    "transform",
+    `rotate(${-angle}, 145, 100)`
+  );
+}
+
+function resetFlexion() {
+  const slider = document.getElementById("flexionSlider");
+  slider.value = 0;
+  updateFlexion(0);
+}
+
+document.getElementById("flexionSlider").addEventListener(
+  "input",
+  function() {
+    updateFlexion(this.value);
+  }
+);
+
+document.getElementById("resetFlexion").addEventListener(
+  "click",
+  resetFlexion
+);
+
 showMovement(0);
+updateFlexion(0);
 </script>
+
 </body>
 </html>
