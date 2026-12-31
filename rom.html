@@ -300,10 +300,18 @@ footer {
 
 </main>
 
+
 <footer>
   PT Clinical Assessment Lab | Shoulder ROM
   <br>Educational use only
 </footer>
+
+<script>
+function toggle(id) {
+  const element = document.getElementById(id);
+  element.style.display =
+    element.style.display === "block" ? "none" : "block";
+}
 
 const correctAnswers = {
   1: "B",
@@ -329,12 +337,10 @@ function answer(question, choice) {
   const result = document.getElementById("q" + question);
 
   if (choice === correctAnswers[question]) {
-    result.innerHTML =
-      "✓ 正確！" + explanations[question];
+    result.innerHTML = "✓ 正確！" + explanations[question];
     result.style.color = "green";
   } else {
-    result.innerHTML =
-      "✗ 再想想看！" + explanations[question];
+    result.innerHTML = "✗ 再想想看！" + explanations[question];
     result.style.color = "#c0392b";
   }
 
@@ -362,13 +368,6 @@ function resetQuiz() {
 
   document.getElementById("score").innerText =
     "目前答對：0 / 5 題";
-}
-
-<script>
-function toggle(id) {
-  const element = document.getElementById(id);
-  element.style.display =
-    element.style.display === "block" ? "none" : "block";
 }
 </script>
 
