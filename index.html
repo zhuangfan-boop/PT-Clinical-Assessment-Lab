@@ -86,13 +86,11 @@
     <h2>臨床評估課程 Clinical Modules</h2>
 
     <section class="modules">
-     <article class="card" onclick="location.href='rom.html'">
-  <h3>📐 ROM</h3>
-  <p>Range of Motion<br>關節活動度評估與量角器操作。</p>
-  <button onclick="event.stopPropagation(); location.href='rom.html'">
-    開始學習
-  </button>
-</article>
+      <article class="card" onclick="showModule('ROM')">
+        <h3>📐 ROM</h3>
+        <p>Range of Motion<br>關節活動度評估與量角器操作。</p>
+        <button>開始學習</button>
+      </article>
 
       <article class="card" onclick="showModule('MMT')">
         <h3>💪 MMT</h3>
@@ -152,4 +150,3 @@
   </script>
 </body>
 </html>
-<!-- Trigger GitHub Pages rebuild -->
