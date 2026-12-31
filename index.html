@@ -179,18 +179,96 @@
 
         <hr>
 
-        <h3>四、肩關節屈曲測量流程</h3>
-        <ol>
-          <li>讓受測者採仰躺姿勢。</li>
-          <li>手臂放在身體側邊，手肘伸直。</li>
-          <li>請受測者將手臂往頭部方向抬起。</li>
-          <li>將量角器軸心對準肩峰附近的參考位置。</li>
-          <li>固定臂沿軀幹中腋線方向。</li>
-          <li>移動臂沿肱骨外側中線方向。</li>
-          <li>讀取角度並記錄測量結果。</li>
-        </ol>
+      
+<h3>四、肩關節各方向測量教學</h3>
 
-        <p><b>注意：</b>測量時需避免軀幹代償，並留意肩胛骨及其他身體部位的動作。</p>
+<label for="shoulderMovement">選擇測量方向：</label>
+
+<select id="shoulderMovement" onchange="showShoulderMovement()">
+  <option value="flexion">Shoulder Flexion 肩屈曲</option>
+  <option value="extension">Shoulder Extension 肩伸展</option>
+  <option value="abduction">Shoulder Abduction 肩外展</option>
+  <option value="external">Shoulder External Rotation 肩外旋</option>
+  <option value="internal">Shoulder Internal Rotation 肩內旋</option>
+</select>
+
+<div id="shoulderGuide" style="margin-top:15px;padding:18px;background:#f3f7fb;border-radius:12px;">
+  <h4>Shoulder Flexion 肩屈曲</h4>
+  <p><b>姿勢：</b>受測者仰躺，手肘伸直。</p>
+  <p><b>Axis：</b>肩峰附近的參考位置。</p>
+  <p><b>固定臂：</b>沿軀幹中腋線方向。</p>
+  <p><b>移動臂：</b>沿肱骨外側中線方向。</p>
+  <p><b>動作：</b>手臂向頭部方向抬起。</p>
+  <p><b>參考角度：</b>0–180°。</p>
+</div>
+
+<script>
+function showShoulderMovement() {
+  const movement = document.getElementById("shoulderMovement").value;
+  const guide = document.getElementById("shoulderGuide");
+
+  const data = {
+    flexion: {
+      title: "Shoulder Flexion 肩屈曲",
+      position: "仰躺，手肘伸直。",
+      axis: "肩峰附近的參考位置。",
+      stationary: "沿軀幹中腋線方向。",
+      moving: "沿肱骨外側中線方向。",
+      action: "手臂向頭部方向抬起。",
+      angle: "0–180°"
+    },
+    extension: {
+      title: "Shoulder Extension 肩伸展",
+      position: "俯躺，手臂放在身體側邊。",
+      axis: "肩峰附近的參考位置。",
+      stationary: "沿軀幹中腋線方向。",
+      moving: "沿肱骨外側中線方向。",
+      action: "手臂向身體後方移動。",
+      angle: "0–60°"
+    },
+    abduction: {
+      title: "Shoulder Abduction 肩外展",
+      position: "仰躺，手臂放在身體側邊。",
+      axis: "肩峰附近的參考位置。",
+      stationary: "平行胸骨。",
+      moving: "沿肱骨前側中線方向。",
+      action: "手臂向身體外側抬起。",
+      angle: "0–180°"
+    },
+    external: {
+      title: "Shoulder External Rotation 肩外旋",
+      position: "仰躺，肩外展90°、手肘屈曲90°。",
+      axis: "鷹嘴突附近。",
+      stationary: "垂直地面。",
+      moving: "沿尺骨外側中線方向。",
+      action: "前臂向頭部方向旋轉。",
+      angle: "0–90°"
+    },
+    internal: {
+      title: "Shoulder Internal Rotation 肩內旋",
+      position: "仰躺，肩外展90°、手肘屈曲90°。",
+      axis: "鷹嘴突附近。",
+      stationary: "垂直地面。",
+      moving: "沿尺骨外側中線方向。",
+      action: "前臂向腳部方向旋轉。",
+      angle: "0–70°"
+    }
+  };
+
+  const item = data[movement];
+
+  guide.innerHTML = `
+    <h4>${item.title}</h4>
+    <p><b>姿勢：</b>${item.position}</p>
+    <p><b>Axis：</b>${item.axis}</p>
+    <p><b>固定臂：</b>${item.stationary}</p>
+    <p><b>移動臂：</b>${item.moving}</p>
+    <p><b>動作：</b>${item.action}</p>
+    <p><b>參考角度：</b>${item.angle}</p>
+  `;
+}
+</script>
+
 
         <hr>
 
