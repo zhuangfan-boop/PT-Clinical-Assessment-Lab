@@ -418,6 +418,57 @@ function resetQuiz() {
   document.getElementById("score").innerText =
     "目前答對：0 / 5 題";
 }
+
+function generateRecord() {
+  const joint = document.getElementById("joint").value;
+  const side = document.getElementById("side").value;
+  const arom = document.getElementById("aromValue").value;
+  const prom = document.getElementById("promValue").value;
+  const pain = document.getElementById("pain").value;
+  const remarks = document.getElementById("remarks").value;
+
+  if (arom === "" || prom === "") {
+    alert("請輸入 AROM 和 PROM 測量角度！");
+    return;
+  }
+
+  if (
+    Number(arom) < 0 || Number(arom) > 360 ||
+    Number(prom) < 0 || Number(prom) > 360
+  ) {
+    alert("請輸入 0 至 360 度之間的數值！");
+    return;
+  }
+
+  if (Number(prom) < Number(arom)) {
+    alert("請確認數值：PROM 小於 AROM，請重新檢查測量紀錄。");
+    return;
+  }
+
+  const result =
+`ROM Measurement Record
+------------------------------
+Joint: ${joint}
+Side: ${side}
+AROM: ${arom}°
+PROM: ${prom}°
+Pain: ${pain}
+Remarks: ${remarks || "No additional remarks"}
+
+Educational practice record only.`;
+
+  const output = document.getElementById("recordResult");
+  output.textContent = result;
+  output.style.display = "block";
+}
+
+function clearRecord() {
+  document.getElementById("aromValue").value = "";
+  document.getElementById("promValue").value = "";
+  document.getElementById("remarks").value = "";
+  document.getElementById("recordResult").style.display = "none";
+}
+  
 </script>
 
 </body>
