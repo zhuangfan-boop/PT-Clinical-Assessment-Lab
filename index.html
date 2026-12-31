@@ -125,204 +125,28 @@
     <br>Educational use only
   </footer>
 
-  
-<script>
-  const descriptions = {
-    MMT: "徒手肌力測試：學習測試姿勢、固定方式、阻力施加及0至5級分級。",
-    "Special Tests": "特殊測試：學習測試目的、操作方式、陽性反應及臨床意義。",
-    Neurological: "神經學評估：學習感覺、深部肌腱反射、肌節及皮節檢查。",
-    Functional: "功能性評估：學習步態、平衡、移位及日常生活功能評估。"
-  };
+  <script>
+    const descriptions = {
+      ROM: "關節活動度評估：學習病人擺位、量角器定位、測量流程及紀錄方式。",
+      MMT: "徒手肌力測試：學習測試姿勢、固定方式、阻力施加及0至5級分級。",
+      "Special Tests": "特殊測試：學習測試目的、操作方式、陽性反應及臨床意義。",
+      Neurological: "神經學評估：學習感覺、深部肌腱反射、肌節及皮節檢查。",
+      Functional: "功能性評估：學習步態、平衡、移位及日常生活功能評估。"
+    };
 
-  function showModule(name) {
-    const detail = document.getElementById("detail");
-    detail.style.display = "block";
-
-    if (name === "ROM") {
-      detail.innerHTML = `
-        <h2>📐 Range of Motion (ROM)</h2>
-        <p>關節活動度評估：了解關節可以活動的範圍。</p>
-
-        <hr>
-
-        <h3>一、ROM 基本概念</h3>
-        <p><b>AROM（Active ROM）</b></p>
-        <p>主動關節活動度：由受測者自行收縮肌肉，主動完成關節動作。</p>
-
-        <p><b>PROM（Passive ROM）</b></p>
-        <p>被動關節活動度：由檢查者施力，使受測者關節產生動作。</p>
-
-        <p><b>AAROM（Active-Assisted ROM）</b></p>
-        <p>主動輔助關節活動度：受測者主動活動，並由外力提供部分協助。</p>
-
-        <hr>
-
-        <h3>二、量角器基本構造</h3>
-        <ul>
-          <li><b>Axis：</b>量角器軸心，對準關節旋轉中心。</li>
-          <li><b>Stationary Arm：</b>固定臂，對準近端肢段參考線。</li>
-          <li><b>Moving Arm：</b>移動臂，對準遠端肢段參考線。</li>
-        </ul>
-
-        <hr>
-
-        <h3>三、肩關節正常活動角度參考</h3>
-        <p>以下為常見教學參考值，實際數值會因教材、測量姿勢及個體差異而有所不同。</p>
-
-        <ul>
-          <li>Shoulder Flexion：0–180°</li>
-          <li>Shoulder Extension：0–60°</li>
-          <li>Shoulder Abduction：0–180°</li>
-          <li>Shoulder External Rotation：0–90°</li>
-          <li>Shoulder Internal Rotation：0–70°</li>
-        </ul>
-
-        <hr>
-
-      
-<h3>四、肩關節各方向測量教學</h3>
-
-<label for="shoulderMovement">選擇測量方向：</label>
-
-<select id="shoulderMovement" onchange="showShoulderMovement()">
-  <option value="flexion">Shoulder Flexion 肩屈曲</option>
-  <option value="extension">Shoulder Extension 肩伸展</option>
-  <option value="abduction">Shoulder Abduction 肩外展</option>
-  <option value="external">Shoulder External Rotation 肩外旋</option>
-  <option value="internal">Shoulder Internal Rotation 肩內旋</option>
-</select>
-
-<div id="shoulderGuide" style="margin-top:15px;padding:18px;background:#f3f7fb;border-radius:12px;">
-  <h4>Shoulder Flexion 肩屈曲</h4>
-  <p><b>姿勢：</b>受測者仰躺，手肘伸直。</p>
-  <p><b>Axis：</b>肩峰附近的參考位置。</p>
-  <p><b>固定臂：</b>沿軀幹中腋線方向。</p>
-  <p><b>移動臂：</b>沿肱骨外側中線方向。</p>
-  <p><b>動作：</b>手臂向頭部方向抬起。</p>
-  <p><b>參考角度：</b>0–180°。</p>
-</div>
-
-<script>
-function showShoulderMovement() {
-  const movement = document.getElementById("shoulderMovement").value;
-  const guide = document.getElementById("shoulderGuide");
-
-  const data = {
-    flexion: {
-      title: "Shoulder Flexion 肩屈曲",
-      position: "仰躺，手肘伸直。",
-      axis: "肩峰附近的參考位置。",
-      stationary: "沿軀幹中腋線方向。",
-      moving: "沿肱骨外側中線方向。",
-      action: "手臂向頭部方向抬起。",
-      angle: "0–180°"
-    },
-    extension: {
-      title: "Shoulder Extension 肩伸展",
-      position: "俯躺，手臂放在身體側邊。",
-      axis: "肩峰附近的參考位置。",
-      stationary: "沿軀幹中腋線方向。",
-      moving: "沿肱骨外側中線方向。",
-      action: "手臂向身體後方移動。",
-      angle: "0–60°"
-    },
-    abduction: {
-      title: "Shoulder Abduction 肩外展",
-      position: "仰躺，手臂放在身體側邊。",
-      axis: "肩峰附近的參考位置。",
-      stationary: "平行胸骨。",
-      moving: "沿肱骨前側中線方向。",
-      action: "手臂向身體外側抬起。",
-      angle: "0–180°"
-    },
-    external: {
-      title: "Shoulder External Rotation 肩外旋",
-      position: "仰躺，肩外展90°、手肘屈曲90°。",
-      axis: "鷹嘴突附近。",
-      stationary: "垂直地面。",
-      moving: "沿尺骨外側中線方向。",
-      action: "前臂向頭部方向旋轉。",
-      angle: "0–90°"
-    },
-    internal: {
-      title: "Shoulder Internal Rotation 肩內旋",
-      position: "仰躺，肩外展90°、手肘屈曲90°。",
-      axis: "鷹嘴突附近。",
-      stationary: "垂直地面。",
-      moving: "沿尺骨外側中線方向。",
-      action: "前臂向腳部方向旋轉。",
-      angle: "0–70°"
-    }
-  };
-
-  const item = data[movement];
-
-  guide.innerHTML = `
-    <h4>${item.title}</h4>
-    <p><b>姿勢：</b>${item.position}</p>
-    <p><b>Axis：</b>${item.axis}</p>
-    <p><b>固定臂：</b>${item.stationary}</p>
-    <p><b>移動臂：</b>${item.moving}</p>
-    <p><b>動作：</b>${item.action}</p>
-    <p><b>參考角度：</b>${item.angle}</p>
-  `;
-}
-</script>
-
-
-        <hr>
-
-        <h3>五、課後小測驗</h3>
-        <p>請問 AROM 是指什麼？</p>
-
-        <button onclick="checkROMAnswer('A')">
-          A. 由檢查者完全帶動關節
-        </button>
-        <br><br>
-
-        <button onclick="checkROMAnswer('B')">
-          B. 由受測者自行主動完成動作
-        </button>
-        <br><br>
-
-        <button onclick="checkROMAnswer('C')">
-          C. 由外力協助完成動作
-        </button>
-
-        <p id="quizResult"></p>
-
-        <hr>
-
-        <button onclick="closeModule()">返回首頁</button>
-      `;
-    } else {
+    function showModule(name) {
+      const detail = document.getElementById("detail");
+      detail.style.display = "block";
       detail.innerHTML = `
         <h2>${name}</h2>
         <p>${descriptions[name]}</p>
         <p>課程內容正在建置中，敬請期待！</p>
-        <button onclick="closeModule()">關閉</button>
+        <button onclick="document.getElementById('detail').style.display='none'">
+          關閉
+        </button>
       `;
+      detail.scrollIntoView({ behavior: "smooth" });
     }
-
-    detail.scrollIntoView({ behavior: "smooth" });
-  }
-
-  function checkROMAnswer(answer) {
-    const result = document.getElementById("quizResult");
-
-    if (answer === "B") {
-      result.innerHTML = "🎉 答對了！AROM 是受測者自行主動完成關節動作。";
-      result.style.color = "green";
-    } else {
-      result.innerHTML = "再想想看！AROM 的 A 代表 Active，也就是主動。";
-      result.style.color = "red";
-    }
-  }
-
-  function closeModule() {
-    document.getElementById("detail").style.display = "none";
-  }
-</script>
-
+  </script>
 </body>
 </html>
