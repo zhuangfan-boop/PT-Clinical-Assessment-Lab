@@ -276,6 +276,8 @@ const menu = document.getElementById("movementMenu");
 
 function showMovement(index) {
   const m = movements[index];
+    document.getElementById("shoulderImageCard").style.display =
+    index === 0 ? "block" : "none";
   document.getElementById("movementTitle").textContent = m.name;
   document.getElementById("movementDescription").textContent = m.description;
   document.getElementById("movementAngle").textContent = m.angle;
