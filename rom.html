@@ -298,6 +298,55 @@ footer {
   </div>
 </section>
 
+<section>
+  <h2>ROM Measurement Record</h2>
+  <p>關節活動度測量紀錄練習</p>
+
+  <div class="movement-card">
+    <label for="joint">測量關節</label>
+    <select id="joint">
+      <option value="Shoulder Flexion">Shoulder Flexion 肩屈曲</option>
+      <option value="Shoulder Extension">Shoulder Extension 肩伸展</option>
+      <option value="Shoulder Abduction">Shoulder Abduction 肩外展</option>
+      <option value="Shoulder External Rotation">Shoulder External Rotation 肩外旋</option>
+      <option value="Shoulder Internal Rotation">Shoulder Internal Rotation 肩內旋</option>
+    </select>
+
+    <p><label for="side">測量側別</label></p>
+    <select id="side">
+      <option value="Right">Right 右側</option>
+      <option value="Left">Left 左側</option>
+    </select>
+
+    <p><label for="aromValue">AROM（°）</label></p>
+    <input type="number" id="aromValue" min="0" max="360"
+      placeholder="輸入主動活動度">
+
+    <p><label for="promValue">PROM（°）</label></p>
+    <input type="number" id="promValue" min="0" max="360"
+      placeholder="輸入被動活動度">
+
+    <p><label for="pain">疼痛情形</label></p>
+    <select id="pain">
+      <option value="No pain">無疼痛</option>
+      <option value="Pain during movement">活動過程中疼痛</option>
+      <option value="Pain at end range">終末角度疼痛</option>
+    </select>
+
+    <p><label for="remarks">其他觀察</label></p>
+    <textarea id="remarks" rows="3"
+      placeholder="例如：觀察到肩胛代償、活動受限等"></textarea>
+
+    <br><br>
+    <button onclick="generateRecord()">產生測量紀錄</button>
+    <button onclick="clearRecord()">清除資料</button>
+
+    <div id="recordResult" class="details"
+      style="display:none; white-space:pre-line;">
+    </div>
+  </div>
+</section>
+
 </main>
 
 
