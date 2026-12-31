@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROM 關節活動度評估 | PT Clinical Assessment Lab</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, "Microsoft JhengHei", sans-serif;
+  background: #f3f6fb;
+  color: #243247;
+}
+
+header {
+  background: #153451;
+  color: white;
+  padding: 28px 8%;
+}
+
+header a {
+  color: #b9d9f5;
+  text-decoration: none;
+}
+
+header h1 { margin-bottom: 8px; }
+
+main {
+  max-width: 1050px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.intro, .section, .joint-card {
+  background: white;
+  padding: 24px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.05);
+}
+
+h2 { color: #17618a; }
+
+.joint-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.joint-card h3 { margin-top: 0; color: #17618a; }
+
+.tag {
+  display: inline-block;
+  background: #e5f2fb;
+  color: #17618a;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+button {
+  background: #17618a;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+button:hover { background: #104766; }
+
+.details {
+  display: none;
+  margin-top: 12px;
+  line-height: 1.8;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #718096;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html">← 返回首頁</a>
+  <h1>ROM 關節活動度評估</h1>
+  <p>Range of Motion Assessment</p>
+</header>
+
+<main>
+
+  <section class="intro">
+    <span class="tag">Physical Therapy</span>
+    <h2>什麼是 ROM？</h2>
+    <p>
+      ROM（Range of Motion）是指關節在特定平面內可以活動的範圍。
+      物理治療師會透過關節活動度測量，了解個案的活動能力及可能的關節限制。
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>ROM 評估種類</h2>
+    <div class="joint-grid">
+
+      <div class="joint-card">
+        <h3>AROM</h3>
+        <span class="tag">Active ROM</span>
+        <p>主動關節活動度</p>
+        <button onclick="showDetail('arom')">查看說明</button>
+        <div class="details" id="arom">
+          由個案自行收縮肌肉，主動帶動關節完成動作。
+          可觀察活動範圍、動作品質及是否出現疼痛。
+        </div>
+      </div>
+
+      <div class="joint-card">
+        <h3>PROM</h3>
+        <span class="tag">Passive ROM</span>
+        <p>被動關節活動度</p>
+        <button onclick="showDetail('prom')">查看說明</button>
+        <div class="details" id="prom">
+          由治療師或外力帶動關節活動，個案盡量放鬆。
+          可評估關節活動範圍、終末感及疼痛反應。
+        </div>
+      </div>
+
+      <div class="joint-card">
+        <h3>AAROM</h3>
+        <span class="tag">Active-Assisted ROM</span>
+        <p>主動輔助關節活動度</p>
+        <button onclick="showDetail('aarom')">查看說明</button>
+        <div class="details" id="aarom">
+          個案主動參與動作，但需要治療師或器具提供部分協助。
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>常見關節評估項目</h2>
+    <div class="joint-grid">
+      <div class="joint-card">
+        <h3>Shoulder 肩關節</h3>
+        <p>Flexion、Extension、Abduction、Internal Rotation、External Rotation</p>
+      </div>
+
+      <div class="joint-card">
+        <h3>Elbow 肘關節</h3>
+        <p>Flexion、Extension、Pronation、Supination</p>
+      </div>
+
+      <div class="joint-card">
+        <h3>Wrist 手腕</h3>
+        <p>Flexion、Extension、Radial Deviation、Ulnar Deviation</p>
+      </div>
+
+      <div class="joint-card">
+        <h3>Hip 髖關節</h3>
+        <p>Flexion、Extension、Abduction、Adduction、Rotation</p>
+      </div>
+
+      <div class="joint-card">
+        <h3>Knee 膝關節</h3>
+        <p>Flexion、Extension</p>
+      </div>
+
+      <div class="joint-card">
+        <h3>Ankle 踝關節</h3>
+        <p>Dorsiflexion、Plantarflexion、Inversion、Eversion</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>使用量角器測量的基本原則</h2>
+    <ol>
+      <li>向個案解釋測量目的及動作。</li>
+      <li>將個案擺放在適當的測量姿勢。</li>
+      <li>確認固定端（Fulcrum）的位置。</li>
+      <li>對準量角器的固定臂及移動臂。</li>
+      <li>引導個案完成指定關節動作。</li>
+      <li>記錄測量角度、疼痛及其他觀察結果。</li>
+    </ol>
+    <p>
+      注意：實際測量位置及正常參考值會依關節、動作與測量標準而不同。
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  PT Clinical Assessment Lab | ROM Learning Module
+</footer>
+
+<script>
+function showDetail(id) {
+  const detail = document.getElementById(id);
+  detail.style.display =
+    detail.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>
