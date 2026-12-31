@@ -232,6 +232,72 @@ footer {
   </p>
 </section>
 
+<section>
+  <h2>肩關節 ROM 知識測驗</h2>
+  <p>測試自己是否了解肩關節量角器測量方法。</p>
+
+  <div class="movement-card">
+    <h3>Question 1</h3>
+    <p>測量肩關節屈曲（Shoulder Flexion）時，量角器的軸心通常放在哪裡？</p>
+
+    <button onclick="answer(1, 'A')">A. 肩峰</button>
+    <button onclick="answer(1, 'B')">B. 肱骨大結節</button>
+    <button onclick="answer(1, 'C')">C. 鷹嘴</button>
+
+    <p id="q1"></p>
+  </div>
+
+  <div class="movement-card">
+    <h3>Question 2</h3>
+    <p>肩關節外展（Shoulder Abduction）時，主要動作方向為何？</p>
+
+    <button onclick="answer(2, 'A')">A. 手臂向身體前方抬高</button>
+    <button onclick="answer(2, 'B')">B. 手臂向身體後方移動</button>
+    <button onclick="answer(2, 'C')">C. 手臂向身體側方抬高</button>
+
+    <p id="q2"></p>
+  </div>
+
+  <div class="movement-card">
+    <h3>Question 3</h3>
+    <p>測量肩關節內旋與外旋時，常見的起始姿勢為何？</p>
+
+    <button onclick="answer(3, 'A')">A. 肩外展90°、肘屈曲90°</button>
+    <button onclick="answer(3, 'B')">B. 肩屈曲90°、肘伸直</button>
+    <button onclick="answer(3, 'C')">C. 肩內收、肘伸直</button>
+
+    <p id="q3"></p>
+  </div>
+
+  <div class="movement-card">
+    <h3>Question 4</h3>
+    <p>測量肩關節 ROM 時，為什麼需要注意肩胛骨代償？</p>
+
+    <button onclick="answer(4, 'A')">A. 避免測量結果受到代償動作影響</button>
+    <button onclick="answer(4, 'B')">B. 讓個案活動速度更快</button>
+    <button onclick="answer(4, 'C')">C. 讓量角器更容易讀取</button>
+
+    <p id="q4"></p>
+  </div>
+
+  <div class="movement-card">
+    <h3>Question 5</h3>
+    <p>AROM 與 PROM 的主要差異是什麼？</p>
+
+    <button onclick="answer(5, 'A')">A. 使用不同的量角器</button>
+    <button onclick="answer(5, 'B')">B. AROM由個案主動完成，PROM由外力帶動</button>
+    <button onclick="answer(5, 'C')">C. PROM不需要測量角度</button>
+
+    <p id="q5"></p>
+  </div>
+
+  <div class="movement-card">
+    <h3>測驗成績</h3>
+    <p id="score">目前答對：0 / 5 題</p>
+    <button onclick="resetQuiz()">重新測驗</button>
+  </div>
+</section>
+
 </main>
 
 <footer>
