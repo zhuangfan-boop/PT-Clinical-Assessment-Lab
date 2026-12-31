@@ -428,14 +428,15 @@ function renderMovement(){
 
   angleValue.textContent=angle+"°";
 
-  if(currentIndex===3){
-    svg.outerHTML=drawArmRotation(angle,false);
-  }else if(currentIndex===4){
-    svg.outerHTML=drawArmRotation(angle,true);
-  }else{
-    const modes=["flexion","extension","abduction","internal","external","horizontal"];
-    svg.outerHTML=drawArm(angle,modes[currentIndex]);
-  }
+ const currentSvg = document.querySelector(".simulator svg");
+
+if(currentIndex===3){
+  currentSvg.outerHTML=drawArmRotation(angle,false);
+}else if(currentIndex===4){
+  currentSvg.outerHTML=drawArmRotation(angle,true);
+}else{
+  const modes=["flexion","extension","abduction","internal","external","horizontal"];
+  currentSvg.outerHTML=drawArm(angle,modes[currentIndex]);
 }
 
 function selectMovement(index){
