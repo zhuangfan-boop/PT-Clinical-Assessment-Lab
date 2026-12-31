@@ -3,370 +3,519 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PT Clinical Simulation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PT Clinical Assessment Lab</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  overflow: hidden;
-  font-family: Arial, "Noto Sans TC", sans-serif;
-  background: #dce8f3;
-}
-#game { width: 100vw; height: 100vh; display: block; }
-.panel {
-  position: fixed;
-  background: rgba(15,35,60,.88);
-  color: white;
-  padding: 16px;
-  border-radius: 12px;
-  z-index: 2;
-  line-height: 1.7;
-}
-#mission { top: 18px; left: 18px; width: 290px; }
-#controls { bottom: 18px; left: 18px; }
-#dialogue { top: 18px; right: 18px; width: 300px; }
-#start {
-  position: fixed;
-  left: 50%; top: 50%;
-  transform: translate(-50%,-50%);
-  z-index: 5;
-  padding: 16px 28px;
-  border: 0;
-  border-radius: 12px;
-  background: #1976d2;
-  color: white;
-  font-size: 18px;
-  cursor: pointer;
-}
-#hint {
-  position: fixed;
-  bottom: 22px; right: 22px;
-  color: white;
-  background: rgba(15,35,60,.8);
-  padding: 12px 18px;
-  border-radius: 10px;
-  z-index: 2;
-}
-/* 角色選擇畫面 */
-#characterSelect {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #102d49, #376b91, #a5c9dc);
-  color: white;
-  text-align: center;
-}
-
-#characterSelect h1 {
-  font-size: clamp(26px, 5vw, 44px);
-  margin-bottom: 8px;
-}
-
-#characterSelect p {
-  font-size: 17px;
-}
-
-.character-options {
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-  flex-wrap: wrap;
-  margin: 28px;
-}
-
-.character-card {
-  width: 190px;
-  padding: 24px;
-  border: 2px solid rgba(255,255,255,.5);
-  border-radius: 18px;
-  background: rgba(255,255,255,.14);
-  color: white;
-  cursor: pointer;
-  font-size: 18px;
-}
-
-.character-card.selected {
-  border: 3px solid #ffe59a;
-  background: rgba(255,229,154,.22);
-}
-
-#enterHospital {
-  padding: 14px 34px;
-  border: none;
-  border-radius: 30px;
-  background: #f3d58a;
-  color: #263d50;
-  font-size: 18px;
-  cursor: pointer;
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;font-family:Arial,"Noto Sans TC",sans-serif;background:#172b3c}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.panel{position:fixed;background:rgba(13,30,47,.88);color:white;padding:14px;border-radius:12px;z-index:3;line-height:1.6;backdrop-filter:blur(8px)}
+#mission{top:14px;left:14px;width:270px}
+#dialogue{top:14px;right:14px;width:280px}
+#controls{bottom:14px;left:14px;font-size:13px}
+#hint{position:fixed;bottom:18px;right:18px;color:white;background:#17364dcc;padding:10px 15px;border-radius:10px;z-index:3}
+#characterSelect{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#102b42,#315d79,#9bbdce);color:white;text-align:center;padding:20px}
+#characterSelect h1{font-size:clamp(25px,5vw,44px);margin:0 0 8px}
+.options{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin:22px}
+.character-card{width:175px;padding:20px;border:2px solid #ffffff70;border-radius:18px;background:#ffffff19;color:white;cursor:pointer;font-size:17px}
+.character-card.selected{border:3px solid #ffdc83;background:#ffffff38}
+.character-card .avatar{font-size:65px}
+button{cursor:pointer}
+#enterHospital,#start,#switchView,#interact{border:0;border-radius:12px;padding:12px 22px;background:#e7c778;color:#20364a;font-weight:bold;font-size:16px}
+#enterHospital:disabled{opacity:.45;cursor:not-allowed}
+#start{position:fixed;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%)}
+#gameUI{display:none}
+#mobileControls{display:none;position:fixed;bottom:24px;left:20px;z-index:4;touch-action:none}
+#joystick{width:120px;height:120px;border-radius:50%;background:#ffffff30;border:2px solid #ffffff80;position:relative;touch-action:none}
+#stick{width:48px;height:48px;border-radius:50%;background:#ffffffbb;position:absolute;left:34px;top:34px;pointer-events:none}
+#mobileActions{position:fixed;right:18px;bottom:30px;z-index:4;display:none;gap:10px;flex-direction:column}
+#mobileActions button{border:0;border-radius:50%;width:58px;height:58px;background:#173b5ddd;color:white;font-size:13px}
+#lookArea{position:fixed;inset:0 0 150px 35%;z-index:1;touch-action:none}
+@media(max-width:700px){
+ #mission{width:190px;font-size:12px;padding:9px;top:8px;left:8px}
+ #dialogue{top:auto;bottom:155px;right:8px;width:175px;font-size:12px;padding:9px}
+ #controls{display:none}
+ #hint{bottom:12px;right:8px;font-size:11px}
+ #mobileControls{display:block}
+ #mobileActions{display:flex}
 }
 </style>
 </head>
 <body>
-<!-- 角色選擇畫面 -->
+
 <div id="characterSelect">
-  <h1>PT Clinical Assessment Lab</h1>
-  <p>中部綜合醫學中心｜實習生角色選擇</p>
-  <p>請選擇你的物理治療實習生</p>
-
-  <div class="character-options">
-    <button class="character-card" data-character="female">
-      <div style="font-size:65px;">👩🏻‍⚕️</div>
-      <strong>女性實習生</strong>
-      <p>Female Intern</p>
-    </button>
-
-    <button class="character-card" data-character="male">
-      <div style="font-size:65px;">👨🏻‍⚕️</div>
-      <strong>男性實習生</strong>
-      <p>Male Intern</p>
-    </button>
-  </div>
-
-  <button id="enterHospital" disabled>
-    請先選擇角色
+ <h1>PT Clinical Assessment Lab</h1>
+ <p>中部綜合醫學中心</p>
+ <h3>選擇你的物理治療實習生</h3>
+ <div class="options">
+  <button class="character-card" data-character="female">
+   <div class="avatar">👩🏻‍⚕️</div>
+   <strong>女性實習生</strong>
+   <p>Female Intern</p>
   </button>
+  <button class="character-card" data-character="male">
+   <div class="avatar">👨🏻‍⚕️</div>
+   <strong>男性實習生</strong>
+   <p>Male Intern</p>
+  </button>
+ </div>
+ <button id="enterHospital" disabled>請先選擇角色</button>
 </div>
+
 <div id="mission" class="panel">
-  <strong>📋 臨床個案任務｜Case 01</strong>
-  <div>患者：45 歲男性</div>
-  <div>主訴：右肩疼痛</div>
-  <div>任務：完成 Shoulder Flexion ROM 評估</div>
-  <div id="status">目前狀態：等待進入治療室</div>
+ <strong>📋 臨床個案任務｜Case 01</strong>
+ <div>患者：45 歲男性</div>
+ <div>主訴：右肩疼痛</div>
+ <div>任務：完成 Shoulder Flexion ROM 評估</div>
+ <div id="status">目前狀態：等待進入治療室</div>
 </div>
 
 <div id="dialogue" class="panel">
-  <strong>👩‍⚕️ 臨床老師</strong>
-  <p>今天請你協助一位右肩疼痛的患者，先走到患者面前，準備進行評估。</p>
+ <strong>👩‍⚕️ 臨床老師</strong>
+ <p id="teacherText">歡迎來到中部綜合醫學中心。</p>
 </div>
 
 <div id="controls" class="panel">
-  <strong>操作方式</strong><br>
-  W A S D：移動<br>
-  滑鼠：轉動視角<br>
-  ESC：離開操作模式
+ <strong>電腦操作</strong><br>
+ WASD：移動<br>
+ 滑鼠：轉動視角<br>
+ V：切換視角<br>
+ E：與患者互動<br>
+ Shift：跑步
 </div>
 
-<div id="hint">第一人稱臨床模擬室</div>
-<button id="start">進入治療室</button>
+<div id="hint">中部綜合醫學中心｜臨床訓練</div>
+<button id="start" style="display:none">開始探索</button>
+<button id="switchView" style="display:none;position:fixed;top:110px;right:18px;z-index:4">切換視角 V</button>
+<button id="interact" style="display:none;position:fixed;bottom:100px;right:25px;z-index:4">互動 E</button>
+
+<div id="mobileControls">
+ <div id="joystick"><div id="stick"></div></div>
+</div>
+<div id="mobileActions">
+ <button id="mobileView">切換<br>視角</button>
+ <button id="mobileInteract">互動</button>
+</div>
+<div id="lookArea"></div>
+<div id="gameUI"></div>
 <canvas id="game"></canvas>
 
 <script type="module">
-import * as THREE from
-'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-// 玩家角色選擇
-let selectedCharacter = null;
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-const characterCards = document.querySelectorAll('.character-card');
-const enterHospitalButton = document.querySelector('#enterHospital');
-
-characterCards.forEach(card => {
-  card.addEventListener('click', () => {
-    characterCards.forEach(item => {
-      item.classList.remove('selected');
-    });
-
-    card.classList.add('selected');
-
-    selectedCharacter = card.dataset.character;
-
-    enterHospitalButton.disabled = false;
-    enterHospitalButton.textContent = '進入醫院';
-  });
-});
-  // 進入醫院
-enterHospitalButton.addEventListener('click', () => {
-  if (!selectedCharacter) return;
-
-  // 關閉角色選擇畫面
-  document.querySelector('#characterSelect').style.display = 'none';
-
-  // 更新任務資訊
-  document.querySelector('#status').textContent =
-    '目前狀態：實習生已進入中部綜合醫學中心';
-
-  // 更新老師對話
-  const characterName =
-    selectedCharacter === 'female'
-      ? '女性實習生'
-      : '男性實習生';
-
-  document.querySelector('#dialogue').innerHTML =
-    '<strong>👩‍⚕️ 臨床老師</strong>' +
-    '<p>歡迎加入中部綜合醫學中心！' +
-    '今天請以' + characterName +
-    '的身分完成第一項臨床任務。</p>';
-
-  document.querySelector('#hint').textContent =
-    '中部綜合醫學中心｜臨床訓練';
-});
+// ===== 基本場景 =====
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xc8dceb);
-scene.fog = new THREE.Fog(0xc8dceb, 12, 28);
+scene.background = new THREE.Color(0xb9d0df);
+scene.fog = new THREE.Fog(0xb9d0df,18,48);
 
-const camera = new THREE.PerspectiveCamera(
-  75, window.innerWidth/window.innerHeight, 0.1, 100
-);
-camera.position.set(0, 1.65, 5);
-camera.rotation.order = 'YXZ';
-
+const camera = new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,150);
 const renderer = new THREE.WebGLRenderer({
-  canvas: document.querySelector('#game'),
-  antialias: true
+ canvas:document.querySelector('#game'),
+ antialias:true
 });
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.1;
 
-scene.add(new THREE.HemisphereLight(0xffffff, 0x8295a8, 2));
+scene.add(new THREE.HemisphereLight(0xeaf5ff,0x65798a,2));
 
-const light = new THREE.DirectionalLight(0xffffff, 2);
-light.position.set(4, 8, 5);
-scene.add(light);
+const sun=new THREE.DirectionalLight(0xfff5e8,2.5);
+sun.position.set(-5,12,7);
+sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);
+scene.add(sun);
 
-function material(color) {
-  return new THREE.MeshStandardMaterial({
-    color, roughness: 0.8
-  });
+function mat(color,roughness=.8){
+ return new THREE.MeshStandardMaterial({color,roughness});
+}
+function box(name,x,y,z,sx,sy,sz,color){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat(color));
+ m.name=name;
+ m.position.set(x,y,z);
+ m.castShadow=true;
+ m.receiveShadow=true;
+ scene.add(m);
+ return m;
+}
+function sphere(parent,x,y,z,sx,sy,sz,color){
+ const m=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),mat(color));
+ m.position.set(x,y,z);
+ m.scale.set(sx,sy,sz);
+ m.castShadow=true;
+ parent.add(m);
+ return m;
 }
 
-function box(name, x, y, z, sx, sy, sz, color) {
-  const mesh = new THREE.Mesh(
-    new THREE.BoxGeometry(sx, sy, sz),
-    material(color)
-  );
-  mesh.name = name;
-  mesh.position.set(x, y, z);
-  scene.add(mesh);
-  return mesh;
-}
-
-function sphere(x, y, z, radius, color) {
-  const mesh = new THREE.Mesh(
-    new THREE.SphereGeometry(radius, 24, 16),
-    material(color)
-  );
-  mesh.position.set(x, y, z);
-  scene.add(mesh);
-  return mesh;
-}
-
-// 地板與治療室牆面
-box('floor', 0, -0.12, 0, 20, 0.2, 20, 0xe7edf1);
-box('back wall', 0, 2.5, -6, 20, 5, 0.2, 0xf4f7fa);
-box('left wall', -10, 2.5, 0, 0.2, 5, 12, 0xeaf1f5);
-box('right wall', 10, 2.5, 0, 0.2, 5, 12, 0xeaf1f5);
+// ===== 醫院治療室 =====
+box('floor',0,-.15,0,22,.3,22,0xdce4e8);
+box('back wall',0,2.5,-7,22,5,.25,0xf1f4f5);
+box('left wall',-11,2.5,0,.25,5,14,0xe8eef1);
+box('right wall',11,2.5,0,.25,5,14,0xe8eef1);
 
 // 窗戶
-box('window', -3, 2.5, -5.86, 3, 1.8, 0.04, 0x8ec5e8);
-box('window frame', -3, 2.5, -5.82, 0.07, 1.9, 0.08, 0xffffff);
-box('window divider', -3, 2.5, -5.8, 3, 0.07, 0.08, 0xffffff);
+box('window',-4,2.7,-6.84,4,2,.06,0x83b9d5);
+box('window frame',-4,2.7,-6.77,.08,2.1,.08,0xffffff);
+box('window sill',-4,1.65,-6.75,4.1,.1,.2,0xffffff);
+box('window divider',-4,2.7,-6.7,4,.06,.08,0xffffff);
+
+// 燈具
+for(const x of [-4,0,4]){
+ box('ceiling light',x,4.85,-2,2.5,.04,.65,0xffffff);
+}
 
 // 治療床
-box('bed mattress', 0, 0.72, -2.3, 2.2, 0.25, 1.2, 0x397da7);
-box('bed base', 0, 0.42, -2.3, 2, 0.35, 1, 0xb7c4ce);
-for (const x of [-0.85, 0.85]) {
-  for (const z of [-2.7, -1.9]) {
-    box('bed leg', x, 0.18, z, 0.09, 0.45, 0.09, 0x667785);
+box('bed mattress',0,.72,-2.5,2.2,.25,1.2,0x397da7);
+box('bed base',0,.42,-2.5,2,.35,1,0xb7c4ce);
+for(const x of [-.85,.85]){
+ for(const z of [-2.9,-2.1]){
+  box('bed leg',x,.18,z,.09,.45,.09,0x667785);
+ }
+}
+
+// 器材櫃
+box('cabinet',-4,.9,-3.5,1.1,1.8,.7,0xdce5eb);
+box('cabinet door',-4,.9,-3.12,.95,1.6,.04,0xf7f9fa);
+box('counter',4,.8,-3.5,1.8,1.5,.7,0xc3d2df);
+box('computer screen',4,1.8,-3.5,.9,.6,.08,0x314c68);
+
+// ===== 患者模型 =====
+const patient=new THREE.Group();
+scene.add(patient);
+
+sphere(patient,0,1.99,0,.25,.25,.25,0xe5b995);
+box('patient body',0,1.35,0,.72,.9,.42,0x75a9d8).position.set(0,1.35,-2.5);
+patient.position.set(0,0,-2.5);
+
+// 修正患者軀幹及四肢位置，統一在患者群組內
+patient.clear();
+sphere(patient,0,2.0,0,.25,.25,.25,0xe5b995);
+sphere(patient,0,1.45,0,.37,.48,.22,0x75a9d8);
+sphere(patient,0,1.72,0,.09,.14,.09,0xe5b995);
+for(const side of [-1,1]){
+ sphere(patient,side*.47,1.45,0,.11,.31,.11,0x75a9d8);
+ sphere(patient,side*.47,1.1,.08,.09,.25,.09,0xe5b995);
+ sphere(patient,side*.2,.65,.65,.13,.4,.14,0x526b91);
+ sphere(patient,side*.2,.25,.85,.12,.25,.13,0x526b91);
+}
+patient.position.set(0,0,-2.5);
+
+// ===== 建立實習生角色 =====
+let player=null;
+let selectedCharacter='female';
+
+function createPlayer(gender){
+ const root=new THREE.Group();
+ const body=new THREE.Group();
+ root.add(body);
+ scene.add(root);
+
+ const skin=mat(0xe6b995);
+ const coat=mat(0xf4f5f3);
+ const shirt=mat(0x91b9d3);
+ const pants=mat(0x33485d);
+ const shoes=mat(0xe9edf0);
+ const dark=mat(0x34302e);
+
+ // 腿部
+ for(const side of [-1,1]){
+  const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.65,5,10),pants);
+  leg.position.set(side*.13,.55,0);
+  leg.castShadow=true;
+  body.add(leg);
+
+  const foot=new THREE.Mesh(new THREE.BoxGeometry(.2,.12,.34),shoes);
+  foot.position.set(side*.13,.12,.07);
+  body.add(foot);
+ }
+
+ // 軀幹與白袍
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.27,.65,6,14),shirt);
+ torso.position.y=1.35;
+ torso.castShadow=true;
+ body.add(torso);
+
+ const coatBody=new THREE.Mesh(new THREE.CapsuleGeometry(.31,.67,6,14),coat);
+ coatBody.position.set(0,1.36,-.025);
+ coatBody.castShadow=true;
+ body.add(coatBody);
+
+ // 白袍前襟
+ boxPart(body,0,1.37,.255,.045,.65,.025,0xb9c4cb);
+ boxPart(body,-.13,1.38,.27,.12,.65,.025,0xffffff);
+ boxPart(body,.13,1.38,.27,.12,.65,.025,0xffffff);
+
+ // 頭部
+ sphere(body,0,2.15,0,.22,.27,.22,0xe6b995);
+
+ // 頭髮
+ sphere(body,0,2.31,-.035,.235,.18,.23,
+   gender==='female'?0x30251f:0x292522);
+
+ if(gender==='female'){
+  sphere(body,-.19,2.14,-.04,.07,.23,.1,0x30251f);
+  sphere(body,.19,2.14,-.04,.07,.23,.1,0x30251f);
+ }else{
+  sphere(body,0,2.39,-.01,.19,.07,.19,0x292522);
+ }
+
+ // 手臂
+ for(const side of [-1,1]){
+  const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.085,.52,5,10),coat);
+  arm.position.set(side*.36,1.43,0);
+  arm.rotation.z=side*-.12;
+  body.add(arm);
+
+  sphere(body,side*.37,1.08,.02,.09,.09,.09,0xe6b995);
+ }
+
+ // 識別證
+ boxPart(body,.17,1.55,.305,.13,.17,.025,0x4d819c);
+ boxPart(body,.17,1.55,.323,.085,.1,.01,0xffffff);
+
+ // 胸前口袋
+ boxPart(body,-.18,1.45,.3,.12,.15,.025,0xd8e0e4);
+
+ root.position.set(0,0,3);
+ root.userData.body=body;
+ root.userData.legParts=body.children.filter(c=>c.geometry?.type==='CapsuleGeometry');
+ return root;
+}
+
+function boxPart(parent,x,y,z,sx,sy,sz,color){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat(color));
+ m.position.set(x,y,z);
+ m.castShadow=true;
+ parent.add(m);
+ return m;
+}
+
+// ===== 操作狀態 =====
+let yaw=0;
+let pitch=-.12;
+let firstPerson=false;
+let entered=false;
+const keys={};
+const move=new THREE.Vector2();
+const clock=new THREE.Clock();
+
+function selectCharacter(gender){
+ selectedCharacter=gender;
+ document.querySelectorAll('.character-card').forEach(card=>{
+  card.classList.toggle('selected',card.dataset.character===gender);
+ });
+ document.querySelector('#enterHospital').disabled=false;
+ document.querySelector('#enterHospital').textContent='進入醫院';
+}
+
+document.querySelectorAll('.character-card').forEach(card=>{
+ card.addEventListener('click',()=>selectCharacter(card.dataset.character));
+});
+
+document.querySelector('#enterHospital').addEventListener('click',()=>{
+ if(!selectedCharacter)return;
+ document.querySelector('#characterSelect').style.display='none';
+ player=createPlayer(selectedCharacter);
+ entered=true;
+ document.querySelector('#status').textContent='目前狀態：已進入醫院，請探索治療室';
+ document.querySelector('#teacherText').textContent='歡迎加入中部綜合醫學中心。請先熟悉治療室環境，再靠近患者。';
+ document.querySelector('#start').style.display='block';
+ document.querySelector('#switchView').style.display='block';
+ document.querySelector('#interact').style.display='block';
+ document.querySelector('#mobileActions').style.display='flex';
+ document.querySelector('#mobileControls').style.display='block';
+});
+
+document.querySelector('#start').addEventListener('click',()=>{
+ document.querySelector('#start').style.display='none';
+ renderer.domElement.requestPointerLock?.();
+});
+
+document.addEventListener('pointerlockchange',()=>{
+ if(entered && document.pointerLockElement!==renderer.domElement){
+  document.querySelector('#start').style.display='block';
+ }
+});
+
+document.addEventListener('keydown',e=>{
+ keys[e.key.toLowerCase()]=true;
+ if(e.key.toLowerCase()==='v')toggleView();
+ if(e.key.toLowerCase()==='e')interact();
+});
+document.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+
+document.addEventListener('mousemove',e=>{
+ if(document.pointerLockElement!==renderer.domElement)return;
+ yaw-=e.movementX*.003;
+ pitch-=e.movementY*.002;
+ pitch=THREE.MathUtils.clamp(pitch,-.65,.45);
+});
+
+function toggleView(){
+ if(!entered)return;
+ firstPerson=!firstPerson;
+ if(player)player.visible=!firstPerson;
+ document.querySelector('#hint').textContent=
+ firstPerson?'第一人稱臨床視角':'第三人稱探索視角';
+}
+document.querySelector('#switchView').addEventListener('click',toggleView);
+document.querySelector('#mobileView').addEventListener('click',toggleView);
+
+// ===== 觸控搖桿 =====
+const joystick=document.querySelector('#joystick');
+const stick=document.querySelector('#stick');
+let joystickActive=false;
+let joyX=0,joyY=0;
+
+joystick.addEventListener('pointerdown',e=>{
+ joystickActive=true;
+ joystick.setPointerCapture(e.pointerId);
+ updateJoystick(e);
+});
+joystick.addEventListener('pointermove',e=>{
+ if(joystickActive)updateJoystick(e);
+});
+function releaseJoystick(){
+ joystickActive=false;
+ joyX=0;joyY=0;
+ stick.style.left='34px';
+ stick.style.top='34px';
+}
+joystick.addEventListener('pointerup',releaseJoystick);
+joystick.addEventListener('pointercancel',releaseJoystick);
+
+function updateJoystick(e){
+ const r=joystick.getBoundingClientRect();
+ let x=e.clientX-(r.left+r.width/2);
+ let y=e.clientY-(r.top+r.height/2);
+ const length=Math.hypot(x,y);
+ const max=35;
+ if(length>max){x=x/length*max;y=y/length*max;}
+ joyX=x/max;
+ joyY=y/max;
+ stick.style.left=(34+x)+'px';
+ stick.style.top=(34+y)+'px';
+}
+
+// 手機右側拖曳轉向
+let lookPointer=null,lastX=0,lastY=0;
+const lookArea=document.querySelector('#lookArea');
+lookArea.addEventListener('pointerdown',e=>{
+ if(!entered)return;
+ lookPointer=e.pointerId;
+ lastX=e.clientX;lastY=e.clientY;
+ lookArea.setPointerCapture(e.pointerId);
+});
+lookArea.addEventListener('pointermove',e=>{
+ if(lookPointer!==e.pointerId)return;
+ yaw-=(e.clientX-lastX)*.006;
+ pitch-=(e.clientY-lastY)*.004;
+ pitch=THREE.MathUtils.clamp(pitch,-.65,.45);
+ lastX=e.clientX;lastY=e.clientY;
+});
+function endLook(){lookPointer=null;}
+lookArea.addEventListener('pointerup',endLook);
+lookArea.addEventListener('pointercancel',endLook);
+
+// ===== 患者互動 =====
+function interact(){
+ if(!player)return;
+ const distance=player.position.distanceTo(patient.position);
+ if(distance<2.8){
+  document.querySelector('#status').textContent='目前狀態：已接近患者，準備進行肩關節評估';
+  document.querySelector('#teacherText').textContent='很好！請先向患者說明評估目的，確認疼痛程度，再準備測量右肩屈曲 ROM。';
+ }else{
+  document.querySelector('#teacherText').textContent='請先走近治療床旁的患者，再開始評估。';
+ }
+}
+document.querySelector('#interact').addEventListener('click',interact);
+document.querySelector('#mobileInteract').addEventListener('click',interact);
+
+// ===== 鏡頭與角色移動 =====
+const cameraTarget=new THREE.Vector3();
+
+function animate(){
+ requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),.04);
+
+ if(player && entered){
+  let forward=0,side=0;
+  if(keys['w'])forward+=1;
+  if(keys['s'])forward-=1;
+  if(keys['a'])side-=1;
+  if(keys['d'])side+=1;
+
+  forward+=-joyY;
+  side+=joyX;
+
+  const inputLength=Math.hypot(forward,side);
+  if(inputLength>1){forward/=inputLength;side/=inputLength;}
+
+  const moving=inputLength>.05;
+  const running=keys['shift'];
+  const speed=running?4.5:2.5;
+
+  if(moving){
+   const angle=yaw;
+   const dx=Math.sin(angle)*forward+Math.cos(angle)*side;
+   const dz=-Math.cos(angle)*forward+Math.sin(angle)*side;
+   player.position.x+=dx*speed*dt;
+   player.position.z+=dz*speed*dt;
+   player.rotation.y=Math.atan2(dx,dz);
   }
-}
 
-// 患者：簡化的 3D 人體模型
-const skin = 0xe5b995;
-const clothes = 0x75a9d8;
+  player.position.x=THREE.MathUtils.clamp(player.position.x,-8,8);
+  player.position.z=THREE.MathUtils.clamp(player.position.z,-5.5,8);
 
-// 軀幹、頭部
-box('patient body', 0, 1.35, -2.35, 0.72, 0.9, 0.42, clothes);
-sphere(0, 2.02, -2.35, 0.25, skin);
+  // 行走動畫
+  const legs=player.userData.legParts;
+  legs.forEach((leg,i)=>{
+   leg.rotation.x=moving?Math.sin(clock.elapsedTime*9+i*Math.PI)*.45:0;
+  });
 
-// 頸部
-box('neck', 0, 1.88, -2.35, 0.16, 0.18, 0.16, skin);
-
-// 雙腿
-for (const x of [-0.2, 0.2]) {
-  box('thigh', x, 0.65, -1.75, 0.25, 0.65, 0.28, 0x526b91);
-  box('lower leg', x, 0.27, -1.55, 0.22, 0.45, 0.22, 0x526b91);
-}
-
-// 雙臂
-for (const x of [-0.48, 0.48]) {
-  box('upper arm', x, 1.35, -2.25, 0.2, 0.58, 0.2, clothes);
-  box('forearm', x, 1.02, -2.15, 0.17, 0.48, 0.17, skin);
-}
-
-// 簡單醫院器材
-box('cabinet', -4, 0.9, -3.5, 1.1, 1.8, 0.7, 0xdce5eb);
-box('counter', 4, 0.8, -3.5, 1.8, 1.5, 0.7, 0xc3d2df);
-box('computer screen', 4, 1.8, -3.5, 0.9, 0.6, 0.08, 0x314c68);
-
-// 移動控制
-const keys = {};
-let yaw = 0;
-let pitch = 0;
-const direction = new THREE.Vector3();
-
-document.addEventListener('keydown', e => {
-  keys[e.key.toLowerCase()] = true;
-});
-document.addEventListener('keyup', e => {
-  keys[e.key.toLowerCase()] = false;
-});
-
-document.addEventListener('mousemove', e => {
-  if (document.pointerLockElement !== renderer.domElement) return;
-  yaw -= e.movementX * 0.002;
-  pitch -= e.movementY * 0.002;
-  pitch = Math.max(-1.2, Math.min(1.2, pitch));
-  camera.rotation.set(pitch, yaw, 0, 'YXZ');
-});
-
-document.querySelector('#start').addEventListener('click', () => {
-  renderer.domElement.requestPointerLock();
-  document.querySelector('#start').style.display = 'none';
-  document.querySelector('#status').textContent =
-    '目前狀態：已進入治療室，請靠近患者';
-});
-
-document.addEventListener('pointerlockchange', () => {
-  if (document.pointerLockElement !== renderer.domElement) {
-    document.querySelector('#start').style.display = 'block';
-    document.querySelector('#start').textContent = '繼續操作';
+  // 第一人稱／第三人稱鏡頭
+  if(firstPerson){
+   camera.position.set(
+    player.position.x,
+    player.position.y+2.0,
+    player.position.z
+   );
+   camera.rotation.order='YXZ';
+   camera.rotation.set(pitch,yaw,0);
+  }else{
+   const distance=5.5;
+   const height=2.8;
+   const offset=new THREE.Vector3(
+    Math.sin(yaw)*distance,
+    height,
+    Math.cos(yaw)*distance
+   );
+   cameraTarget.set(
+    player.position.x,
+    player.position.y+1.5,
+    player.position.z
+   );
+   camera.position.lerp(
+    cameraTarget.clone().add(offset),
+    1-Math.pow(.001,dt)
+   );
+   camera.lookAt(cameraTarget);
   }
-});
+ }
 
-function animate() {
-  requestAnimationFrame(animate);
-
-  const speed = 0.07;
-  direction.set(0, 0, 0);
-
-  if (keys['w']) direction.z -= 1;
-  if (keys['s']) direction.z += 1;
-  if (keys['a']) direction.x -= 1;
-  if (keys['d']) direction.x += 1;
-
-  if (direction.length() > 0) {
-    direction.normalize();
-    direction.applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
-    camera.position.addScaledVector(direction, speed);
-  }
-
-  camera.position.x = THREE.MathUtils.clamp(camera.position.x, -8, 8);
-  camera.position.z = THREE.MathUtils.clamp(camera.position.z, -5, 8);
-  camera.position.y = 1.65;
-
-  renderer.render(scene, camera);
+ renderer.render(scene,camera);
 }
-
 animate();
 
-window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
+// ===== 畫面調整 =====
+window.addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
 });
 </script>
 </body>
